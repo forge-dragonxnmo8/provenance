@@ -65046,30 +65046,33 @@ paths:
                 type: object
                 properties:
                   floor_gas_price:
-                    title: >-
-                      constant used to calculate fees when gas fees shares denom
-                      with msg fee
+                    description: >-
+                      floor_gas_price is the constant used to calculate fees
+                      when gas fees shares denom with msg fee.
+
+
+                      Conversions:
+                        - x nhash/usd-mil = 1,000,000/x usd/hash
+                        - y usd/hash = 1,000,000/y nhash/usd-mil
+
+                      Examples:
+                        - 40,000,000 nhash/usd-mil = 1,000,000/40,000,000 usd/hash = $0.025/hash,
+                        - $0.040/hash = 1,000,000/0.040 nhash/usd-mil = 25,000,000 nhash/usd-mil
                     type: object
                     properties:
                       denom:
                         type: string
                       amount:
                         type: string
-                    description: >-
-                      Coin defines a token with a denomination and an amount.
-
-
-                      NOTE: The amount field is an Int which implements the
-                      custom method
-
-                      signatures required by gogoproto.
                   nhash_per_usd_mil:
                     type: string
                     format: uint64
-                    title: total nhash per usd mil for converting usd to nhash
+                    description: >-
+                      nhash_per_usd_mil is the total nhash per usd mil for
+                      converting usd to nhash.
                   conversion_fee_denom:
                     type: string
-                    title: conversion fee denom is the denom usd is converted to
+                    description: conversion_fee_denom is the denom usd is converted to.
             description: >-
               QueryParamsResponse is the response type for the Query/Params RPC
               method.
@@ -108138,27 +108141,33 @@ definitions:
     type: object
     properties:
       floor_gas_price:
-        title: >-
-          constant used to calculate fees when gas fees shares denom with msg
-          fee
+        description: >-
+          floor_gas_price is the constant used to calculate fees when gas fees
+          shares denom with msg fee.
+
+
+          Conversions:
+            - x nhash/usd-mil = 1,000,000/x usd/hash
+            - y usd/hash = 1,000,000/y nhash/usd-mil
+
+          Examples:
+            - 40,000,000 nhash/usd-mil = 1,000,000/40,000,000 usd/hash = $0.025/hash,
+            - $0.040/hash = 1,000,000/0.040 nhash/usd-mil = 25,000,000 nhash/usd-mil
         type: object
         properties:
           denom:
             type: string
           amount:
             type: string
-        description: |-
-          Coin defines a token with a denomination and an amount.
-
-          NOTE: The amount field is an Int which implements the custom method
-          signatures required by gogoproto.
       nhash_per_usd_mil:
         type: string
         format: uint64
-        title: total nhash per usd mil for converting usd to nhash
+        description: >-
+          nhash_per_usd_mil is the total nhash per usd mil for converting usd to
+          nhash.
       conversion_fee_denom:
         type: string
-        title: conversion fee denom is the denom usd is converted to
+        description: conversion_fee_denom is the denom usd is converted to.
     description: Params defines the set of params for the msgfees module.
   provenance.msgfees.v1.QueryAllMsgFeesResponse:
     type: object
@@ -108234,30 +108243,33 @@ definitions:
         type: object
         properties:
           floor_gas_price:
-            title: >-
-              constant used to calculate fees when gas fees shares denom with
-              msg fee
+            description: >-
+              floor_gas_price is the constant used to calculate fees when gas
+              fees shares denom with msg fee.
+
+
+              Conversions:
+                - x nhash/usd-mil = 1,000,000/x usd/hash
+                - y usd/hash = 1,000,000/y nhash/usd-mil
+
+              Examples:
+                - 40,000,000 nhash/usd-mil = 1,000,000/40,000,000 usd/hash = $0.025/hash,
+                - $0.040/hash = 1,000,000/0.040 nhash/usd-mil = 25,000,000 nhash/usd-mil
             type: object
             properties:
               denom:
                 type: string
               amount:
                 type: string
-            description: >-
-              Coin defines a token with a denomination and an amount.
-
-
-              NOTE: The amount field is an Int which implements the custom
-              method
-
-              signatures required by gogoproto.
           nhash_per_usd_mil:
             type: string
             format: uint64
-            title: total nhash per usd mil for converting usd to nhash
+            description: >-
+              nhash_per_usd_mil is the total nhash per usd mil for converting
+              usd to nhash.
           conversion_fee_denom:
             type: string
-            title: conversion fee denom is the denom usd is converted to
+            description: conversion_fee_denom is the denom usd is converted to.
     description: QueryParamsResponse is the response type for the Query/Params RPC method.
   provenance.msgfees.v1.MsgAddMsgFeeProposalResponse:
     type: object
