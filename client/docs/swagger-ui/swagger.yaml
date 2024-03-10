@@ -35661,6 +35661,290 @@ paths:
           type: string
       tags:
         - Query
+  /provenance/exchange/v1/fees/payment:
+    get:
+      summary: >-
+        PaymentFeeCalc calculates the fees that must be paid for creating or
+        accepting a specific payment.
+      operationId: PaymentFeeCalc
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              fee_create:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    denom:
+                      type: string
+                    amount:
+                      type: string
+                  description: >-
+                    Coin defines a token with a denomination and an amount.
+
+
+                    NOTE: The amount field is an Int which implements the custom
+                    method
+
+                    signatures required by gogoproto.
+                description: fee_create is the fee required to create the provided payment.
+              fee_accept:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    denom:
+                      type: string
+                    amount:
+                      type: string
+                  description: >-
+                    Coin defines a token with a denomination and an amount.
+
+
+                    NOTE: The amount field is an Int which implements the custom
+                    method
+
+                    signatures required by gogoproto.
+                description: fee_accept is the fee required to accept the provided payment.
+            description: >-
+              QueryPaymentFeeCalcResponse is a response message for the
+              PaymentFeeCalc query.
+        default:
+          description: An unexpected error response
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type_url:
+                      type: string
+                      description: >-
+                        A URL/resource name that uniquely identifies the type of
+                        the serialized
+
+                        protocol buffer message. This string must contain at
+                        least
+
+                        one "/" character. The last segment of the URL's path
+                        must represent
+
+                        the fully qualified name of the type (as in
+
+                        `path/google.protobuf.Duration`). The name should be in
+                        a canonical form
+
+                        (e.g., leading "." is not accepted).
+
+
+                        In practice, teams usually precompile into the binary
+                        all types that they
+
+                        expect it to use in the context of Any. However, for
+                        URLs which use the
+
+                        scheme `http`, `https`, or no scheme, one can optionally
+                        set up a type
+
+                        server that maps type URLs to message definitions as
+                        follows:
+
+
+                        * If no scheme is provided, `https` is assumed.
+
+                        * An HTTP GET on the URL must yield a
+                        [google.protobuf.Type][]
+                          value in binary format, or produce an error.
+                        * Applications are allowed to cache lookup results based
+                        on the
+                          URL, or have them precompiled into a binary to avoid any
+                          lookup. Therefore, binary compatibility needs to be preserved
+                          on changes to types. (Use versioned type names to manage
+                          breaking changes.)
+
+                        Note: this functionality is not currently available in
+                        the official
+
+                        protobuf release, and it is not used for type URLs
+                        beginning with
+
+                        type.googleapis.com.
+
+
+                        Schemes other than `http`, `https` (or the empty scheme)
+                        might be
+
+                        used with implementation specific semantics.
+                    value:
+                      type: string
+                      format: byte
+                      description: >-
+                        Must be a valid serialized protocol buffer of the above
+                        specified type.
+                  description: >-
+                    `Any` contains an arbitrary serialized protocol buffer
+                    message along with a
+
+                    URL that describes the type of the serialized message.
+
+
+                    Protobuf library provides support to pack/unpack Any values
+                    in the form
+
+                    of utility functions or additional generated methods of the
+                    Any type.
+
+
+                    Example 1: Pack and unpack a message in C++.
+
+                        Foo foo = ...;
+                        Any any;
+                        any.PackFrom(foo);
+                        ...
+                        if (any.UnpackTo(&foo)) {
+                          ...
+                        }
+
+                    Example 2: Pack and unpack a message in Java.
+
+                        Foo foo = ...;
+                        Any any = Any.pack(foo);
+                        ...
+                        if (any.is(Foo.class)) {
+                          foo = any.unpack(Foo.class);
+                        }
+
+                     Example 3: Pack and unpack a message in Python.
+
+                        foo = Foo(...)
+                        any = Any()
+                        any.Pack(foo)
+                        ...
+                        if any.Is(Foo.DESCRIPTOR):
+                          any.Unpack(foo)
+                          ...
+
+                     Example 4: Pack and unpack a message in Go
+
+                         foo := &pb.Foo{...}
+                         any, err := ptypes.MarshalAny(foo)
+                         ...
+                         foo := &pb.Foo{}
+                         if err := ptypes.UnmarshalAny(any, foo); err != nil {
+                           ...
+                         }
+
+                    The pack methods provided by protobuf library will by
+                    default use
+
+                    'type.googleapis.com/full.type.name' as the type URL and the
+                    unpack
+
+                    methods only use the fully qualified type name after the
+                    last '/'
+
+                    in the type URL, for example "foo.bar.com/x/y.z" will yield
+                    type
+
+                    name "y.z".
+
+
+
+                    JSON
+
+                    ====
+
+                    The JSON representation of an `Any` value uses the regular
+
+                    representation of the deserialized, embedded message, with
+                    an
+
+                    additional field `@type` which contains the type URL.
+                    Example:
+
+                        package google.profile;
+                        message Person {
+                          string first_name = 1;
+                          string last_name = 2;
+                        }
+
+                        {
+                          "@type": "type.googleapis.com/google.profile.Person",
+                          "firstName": <string>,
+                          "lastName": <string>
+                        }
+
+                    If the embedded message type is well-known and has a custom
+                    JSON
+
+                    representation, that representation will be embedded adding
+                    a field
+
+                    `value` which holds the custom JSON in addition to the
+                    `@type`
+
+                    field. Example (for message [google.protobuf.Duration][]):
+
+                        {
+                          "@type": "type.googleapis.com/google.protobuf.Duration",
+                          "value": "1.212s"
+                        }
+      parameters:
+        - name: payment.source
+          description: >-
+            source is the account that created this Payment. It is considered
+            the owner of the payment.
+          in: query
+          required: false
+          type: string
+        - name: payment.target
+          description: |-
+            target is the account that can accept this Payment.
+            The target is the only thing allowed to change in a payment.
+            I.e. it can be empty initially and updated later as needed.
+          in: query
+          required: false
+          type: string
+        - name: payment.external_id
+          description: >-
+            external_id is used along with the source to uniquely identify this
+            Payment.
+
+
+            A source can only have one Payment with any given external id.
+
+            A source can have two payments with two different external ids.
+
+            Two different sources can each have a payment with the same external
+            id.
+
+            But a source cannot have two different payments each with the same
+            external id.
+
+
+            An external id can be reused by a source once the payment is
+            accepted, rejected, or cancelled.
+
+
+            The external id is limited to 100 bytes. An empty string is a valid
+            external id.
+          in: query
+          required: false
+          type: string
+      tags:
+        - Query
   '/provenance/exchange/v1/market/{market_id}':
     get:
       summary: GetMarket returns all the information and details about a market.
@@ -41079,6 +41363,56 @@ paths:
                     description: >-
                       denom_splits are the denom-specific amounts the exchange
                       receives.
+                  fee_create_payment_flat:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    description: >-
+                      fee_create_payment_flat is the flat fee options for
+                      creating a payment.
+
+                      If the source amount is not zero then one of these fee
+                      entries is required to create the payment.
+
+                      This field is currently limited to zero or one entries.
+                  fee_accept_payment_flat:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    description: >-
+                      fee_accept_payment_flat is the flat fee options for
+                      accepting a payment.
+
+                      If the target amount is not zero then one of these fee
+                      entries is required to accept the payment.
+
+                      This field is currently limited to zero or one entries.
             description: QueryParamsResponse is a response message for the Params query.
         default:
           description: An unexpected error response
@@ -41269,6 +41603,2095 @@ paths:
                           "@type": "type.googleapis.com/google.protobuf.Duration",
                           "value": "1.212s"
                         }
+      tags:
+        - Query
+  /provenance/exchange/v1/payment:
+    get:
+      summary: GetPayment gets a single specific payment.
+      operationId: GetPayment
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              payment:
+                description: payment is the info on the requested payment.
+                type: object
+                properties:
+                  source:
+                    type: string
+                    description: >-
+                      source is the account that created this Payment. It is
+                      considered the owner of the payment.
+                  source_amount:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    title: >-
+                      source_amount is the funds that the source is will pay the
+                      target in exchange for the target_amount.
+
+                      A hold will be placed on this amount in the source account
+                      until this Payment is accepted, rejected or cancelled.
+
+                      If the source_amount is zero, this Payment can be
+                      considered a "payment request."
+                  target:
+                    type: string
+                    description: >-
+                      target is the account that can accept this Payment.
+
+                      The target is the only thing allowed to change in a
+                      payment.
+
+                      I.e. it can be empty initially and updated later as
+                      needed.
+                  target_amount:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    title: >-
+                      target_amount is the funds that the target will pay the
+                      source in exchange for the source_amount.
+
+                      If the target_amount is zero, this Payment can be
+                      considered a "peer-to-peer (P2P) payment."
+                  external_id:
+                    type: string
+                    description: >-
+                      external_id is used along with the source to uniquely
+                      identify this Payment.
+
+
+                      A source can only have one Payment with any given external
+                      id.
+
+                      A source can have two payments with two different external
+                      ids.
+
+                      Two different sources can each have a payment with the
+                      same external id.
+
+                      But a source cannot have two different payments each with
+                      the same external id.
+
+
+                      An external id can be reused by a source once the payment
+                      is accepted, rejected, or cancelled.
+
+
+                      The external id is limited to 100 bytes. An empty string
+                      is a valid external id.
+            description: >-
+              QueryGetPaymentResponse is a response message for the GetPayment
+              query.
+        default:
+          description: An unexpected error response
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type_url:
+                      type: string
+                      description: >-
+                        A URL/resource name that uniquely identifies the type of
+                        the serialized
+
+                        protocol buffer message. This string must contain at
+                        least
+
+                        one "/" character. The last segment of the URL's path
+                        must represent
+
+                        the fully qualified name of the type (as in
+
+                        `path/google.protobuf.Duration`). The name should be in
+                        a canonical form
+
+                        (e.g., leading "." is not accepted).
+
+
+                        In practice, teams usually precompile into the binary
+                        all types that they
+
+                        expect it to use in the context of Any. However, for
+                        URLs which use the
+
+                        scheme `http`, `https`, or no scheme, one can optionally
+                        set up a type
+
+                        server that maps type URLs to message definitions as
+                        follows:
+
+
+                        * If no scheme is provided, `https` is assumed.
+
+                        * An HTTP GET on the URL must yield a
+                        [google.protobuf.Type][]
+                          value in binary format, or produce an error.
+                        * Applications are allowed to cache lookup results based
+                        on the
+                          URL, or have them precompiled into a binary to avoid any
+                          lookup. Therefore, binary compatibility needs to be preserved
+                          on changes to types. (Use versioned type names to manage
+                          breaking changes.)
+
+                        Note: this functionality is not currently available in
+                        the official
+
+                        protobuf release, and it is not used for type URLs
+                        beginning with
+
+                        type.googleapis.com.
+
+
+                        Schemes other than `http`, `https` (or the empty scheme)
+                        might be
+
+                        used with implementation specific semantics.
+                    value:
+                      type: string
+                      format: byte
+                      description: >-
+                        Must be a valid serialized protocol buffer of the above
+                        specified type.
+                  description: >-
+                    `Any` contains an arbitrary serialized protocol buffer
+                    message along with a
+
+                    URL that describes the type of the serialized message.
+
+
+                    Protobuf library provides support to pack/unpack Any values
+                    in the form
+
+                    of utility functions or additional generated methods of the
+                    Any type.
+
+
+                    Example 1: Pack and unpack a message in C++.
+
+                        Foo foo = ...;
+                        Any any;
+                        any.PackFrom(foo);
+                        ...
+                        if (any.UnpackTo(&foo)) {
+                          ...
+                        }
+
+                    Example 2: Pack and unpack a message in Java.
+
+                        Foo foo = ...;
+                        Any any = Any.pack(foo);
+                        ...
+                        if (any.is(Foo.class)) {
+                          foo = any.unpack(Foo.class);
+                        }
+
+                     Example 3: Pack and unpack a message in Python.
+
+                        foo = Foo(...)
+                        any = Any()
+                        any.Pack(foo)
+                        ...
+                        if any.Is(Foo.DESCRIPTOR):
+                          any.Unpack(foo)
+                          ...
+
+                     Example 4: Pack and unpack a message in Go
+
+                         foo := &pb.Foo{...}
+                         any, err := ptypes.MarshalAny(foo)
+                         ...
+                         foo := &pb.Foo{}
+                         if err := ptypes.UnmarshalAny(any, foo); err != nil {
+                           ...
+                         }
+
+                    The pack methods provided by protobuf library will by
+                    default use
+
+                    'type.googleapis.com/full.type.name' as the type URL and the
+                    unpack
+
+                    methods only use the fully qualified type name after the
+                    last '/'
+
+                    in the type URL, for example "foo.bar.com/x/y.z" will yield
+                    type
+
+                    name "y.z".
+
+
+
+                    JSON
+
+                    ====
+
+                    The JSON representation of an `Any` value uses the regular
+
+                    representation of the deserialized, embedded message, with
+                    an
+
+                    additional field `@type` which contains the type URL.
+                    Example:
+
+                        package google.profile;
+                        message Person {
+                          string first_name = 1;
+                          string last_name = 2;
+                        }
+
+                        {
+                          "@type": "type.googleapis.com/google.profile.Person",
+                          "firstName": <string>,
+                          "lastName": <string>
+                        }
+
+                    If the embedded message type is well-known and has a custom
+                    JSON
+
+                    representation, that representation will be embedded adding
+                    a field
+
+                    `value` which holds the custom JSON in addition to the
+                    `@type`
+
+                    field. Example (for message [google.protobuf.Duration][]):
+
+                        {
+                          "@type": "type.googleapis.com/google.protobuf.Duration",
+                          "value": "1.212s"
+                        }
+      parameters:
+        - name: source
+          description: source is the source account of the payment to get.
+          in: query
+          required: false
+          type: string
+        - name: external_id
+          description: external_id is the external id of the payment to get.
+          in: query
+          required: false
+          type: string
+      tags:
+        - Query
+  '/provenance/exchange/v1/payment/{source}':
+    get:
+      summary: GetPayment gets a single specific payment.
+      operationId: GetPayment2
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              payment:
+                description: payment is the info on the requested payment.
+                type: object
+                properties:
+                  source:
+                    type: string
+                    description: >-
+                      source is the account that created this Payment. It is
+                      considered the owner of the payment.
+                  source_amount:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    title: >-
+                      source_amount is the funds that the source is will pay the
+                      target in exchange for the target_amount.
+
+                      A hold will be placed on this amount in the source account
+                      until this Payment is accepted, rejected or cancelled.
+
+                      If the source_amount is zero, this Payment can be
+                      considered a "payment request."
+                  target:
+                    type: string
+                    description: >-
+                      target is the account that can accept this Payment.
+
+                      The target is the only thing allowed to change in a
+                      payment.
+
+                      I.e. it can be empty initially and updated later as
+                      needed.
+                  target_amount:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    title: >-
+                      target_amount is the funds that the target will pay the
+                      source in exchange for the source_amount.
+
+                      If the target_amount is zero, this Payment can be
+                      considered a "peer-to-peer (P2P) payment."
+                  external_id:
+                    type: string
+                    description: >-
+                      external_id is used along with the source to uniquely
+                      identify this Payment.
+
+
+                      A source can only have one Payment with any given external
+                      id.
+
+                      A source can have two payments with two different external
+                      ids.
+
+                      Two different sources can each have a payment with the
+                      same external id.
+
+                      But a source cannot have two different payments each with
+                      the same external id.
+
+
+                      An external id can be reused by a source once the payment
+                      is accepted, rejected, or cancelled.
+
+
+                      The external id is limited to 100 bytes. An empty string
+                      is a valid external id.
+            description: >-
+              QueryGetPaymentResponse is a response message for the GetPayment
+              query.
+        default:
+          description: An unexpected error response
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type_url:
+                      type: string
+                      description: >-
+                        A URL/resource name that uniquely identifies the type of
+                        the serialized
+
+                        protocol buffer message. This string must contain at
+                        least
+
+                        one "/" character. The last segment of the URL's path
+                        must represent
+
+                        the fully qualified name of the type (as in
+
+                        `path/google.protobuf.Duration`). The name should be in
+                        a canonical form
+
+                        (e.g., leading "." is not accepted).
+
+
+                        In practice, teams usually precompile into the binary
+                        all types that they
+
+                        expect it to use in the context of Any. However, for
+                        URLs which use the
+
+                        scheme `http`, `https`, or no scheme, one can optionally
+                        set up a type
+
+                        server that maps type URLs to message definitions as
+                        follows:
+
+
+                        * If no scheme is provided, `https` is assumed.
+
+                        * An HTTP GET on the URL must yield a
+                        [google.protobuf.Type][]
+                          value in binary format, or produce an error.
+                        * Applications are allowed to cache lookup results based
+                        on the
+                          URL, or have them precompiled into a binary to avoid any
+                          lookup. Therefore, binary compatibility needs to be preserved
+                          on changes to types. (Use versioned type names to manage
+                          breaking changes.)
+
+                        Note: this functionality is not currently available in
+                        the official
+
+                        protobuf release, and it is not used for type URLs
+                        beginning with
+
+                        type.googleapis.com.
+
+
+                        Schemes other than `http`, `https` (or the empty scheme)
+                        might be
+
+                        used with implementation specific semantics.
+                    value:
+                      type: string
+                      format: byte
+                      description: >-
+                        Must be a valid serialized protocol buffer of the above
+                        specified type.
+                  description: >-
+                    `Any` contains an arbitrary serialized protocol buffer
+                    message along with a
+
+                    URL that describes the type of the serialized message.
+
+
+                    Protobuf library provides support to pack/unpack Any values
+                    in the form
+
+                    of utility functions or additional generated methods of the
+                    Any type.
+
+
+                    Example 1: Pack and unpack a message in C++.
+
+                        Foo foo = ...;
+                        Any any;
+                        any.PackFrom(foo);
+                        ...
+                        if (any.UnpackTo(&foo)) {
+                          ...
+                        }
+
+                    Example 2: Pack and unpack a message in Java.
+
+                        Foo foo = ...;
+                        Any any = Any.pack(foo);
+                        ...
+                        if (any.is(Foo.class)) {
+                          foo = any.unpack(Foo.class);
+                        }
+
+                     Example 3: Pack and unpack a message in Python.
+
+                        foo = Foo(...)
+                        any = Any()
+                        any.Pack(foo)
+                        ...
+                        if any.Is(Foo.DESCRIPTOR):
+                          any.Unpack(foo)
+                          ...
+
+                     Example 4: Pack and unpack a message in Go
+
+                         foo := &pb.Foo{...}
+                         any, err := ptypes.MarshalAny(foo)
+                         ...
+                         foo := &pb.Foo{}
+                         if err := ptypes.UnmarshalAny(any, foo); err != nil {
+                           ...
+                         }
+
+                    The pack methods provided by protobuf library will by
+                    default use
+
+                    'type.googleapis.com/full.type.name' as the type URL and the
+                    unpack
+
+                    methods only use the fully qualified type name after the
+                    last '/'
+
+                    in the type URL, for example "foo.bar.com/x/y.z" will yield
+                    type
+
+                    name "y.z".
+
+
+
+                    JSON
+
+                    ====
+
+                    The JSON representation of an `Any` value uses the regular
+
+                    representation of the deserialized, embedded message, with
+                    an
+
+                    additional field `@type` which contains the type URL.
+                    Example:
+
+                        package google.profile;
+                        message Person {
+                          string first_name = 1;
+                          string last_name = 2;
+                        }
+
+                        {
+                          "@type": "type.googleapis.com/google.profile.Person",
+                          "firstName": <string>,
+                          "lastName": <string>
+                        }
+
+                    If the embedded message type is well-known and has a custom
+                    JSON
+
+                    representation, that representation will be embedded adding
+                    a field
+
+                    `value` which holds the custom JSON in addition to the
+                    `@type`
+
+                    field. Example (for message [google.protobuf.Duration][]):
+
+                        {
+                          "@type": "type.googleapis.com/google.protobuf.Duration",
+                          "value": "1.212s"
+                        }
+      parameters:
+        - name: source
+          description: source is the source account of the payment to get.
+          in: path
+          required: true
+          type: string
+        - name: external_id
+          description: external_id is the external id of the payment to get.
+          in: query
+          required: false
+          type: string
+      tags:
+        - Query
+  '/provenance/exchange/v1/payment/{source}/{external_id}':
+    get:
+      summary: GetPayment gets a single specific payment.
+      operationId: GetPayment3
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              payment:
+                description: payment is the info on the requested payment.
+                type: object
+                properties:
+                  source:
+                    type: string
+                    description: >-
+                      source is the account that created this Payment. It is
+                      considered the owner of the payment.
+                  source_amount:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    title: >-
+                      source_amount is the funds that the source is will pay the
+                      target in exchange for the target_amount.
+
+                      A hold will be placed on this amount in the source account
+                      until this Payment is accepted, rejected or cancelled.
+
+                      If the source_amount is zero, this Payment can be
+                      considered a "payment request."
+                  target:
+                    type: string
+                    description: >-
+                      target is the account that can accept this Payment.
+
+                      The target is the only thing allowed to change in a
+                      payment.
+
+                      I.e. it can be empty initially and updated later as
+                      needed.
+                  target_amount:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    title: >-
+                      target_amount is the funds that the target will pay the
+                      source in exchange for the source_amount.
+
+                      If the target_amount is zero, this Payment can be
+                      considered a "peer-to-peer (P2P) payment."
+                  external_id:
+                    type: string
+                    description: >-
+                      external_id is used along with the source to uniquely
+                      identify this Payment.
+
+
+                      A source can only have one Payment with any given external
+                      id.
+
+                      A source can have two payments with two different external
+                      ids.
+
+                      Two different sources can each have a payment with the
+                      same external id.
+
+                      But a source cannot have two different payments each with
+                      the same external id.
+
+
+                      An external id can be reused by a source once the payment
+                      is accepted, rejected, or cancelled.
+
+
+                      The external id is limited to 100 bytes. An empty string
+                      is a valid external id.
+            description: >-
+              QueryGetPaymentResponse is a response message for the GetPayment
+              query.
+        default:
+          description: An unexpected error response
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type_url:
+                      type: string
+                      description: >-
+                        A URL/resource name that uniquely identifies the type of
+                        the serialized
+
+                        protocol buffer message. This string must contain at
+                        least
+
+                        one "/" character. The last segment of the URL's path
+                        must represent
+
+                        the fully qualified name of the type (as in
+
+                        `path/google.protobuf.Duration`). The name should be in
+                        a canonical form
+
+                        (e.g., leading "." is not accepted).
+
+
+                        In practice, teams usually precompile into the binary
+                        all types that they
+
+                        expect it to use in the context of Any. However, for
+                        URLs which use the
+
+                        scheme `http`, `https`, or no scheme, one can optionally
+                        set up a type
+
+                        server that maps type URLs to message definitions as
+                        follows:
+
+
+                        * If no scheme is provided, `https` is assumed.
+
+                        * An HTTP GET on the URL must yield a
+                        [google.protobuf.Type][]
+                          value in binary format, or produce an error.
+                        * Applications are allowed to cache lookup results based
+                        on the
+                          URL, or have them precompiled into a binary to avoid any
+                          lookup. Therefore, binary compatibility needs to be preserved
+                          on changes to types. (Use versioned type names to manage
+                          breaking changes.)
+
+                        Note: this functionality is not currently available in
+                        the official
+
+                        protobuf release, and it is not used for type URLs
+                        beginning with
+
+                        type.googleapis.com.
+
+
+                        Schemes other than `http`, `https` (or the empty scheme)
+                        might be
+
+                        used with implementation specific semantics.
+                    value:
+                      type: string
+                      format: byte
+                      description: >-
+                        Must be a valid serialized protocol buffer of the above
+                        specified type.
+                  description: >-
+                    `Any` contains an arbitrary serialized protocol buffer
+                    message along with a
+
+                    URL that describes the type of the serialized message.
+
+
+                    Protobuf library provides support to pack/unpack Any values
+                    in the form
+
+                    of utility functions or additional generated methods of the
+                    Any type.
+
+
+                    Example 1: Pack and unpack a message in C++.
+
+                        Foo foo = ...;
+                        Any any;
+                        any.PackFrom(foo);
+                        ...
+                        if (any.UnpackTo(&foo)) {
+                          ...
+                        }
+
+                    Example 2: Pack and unpack a message in Java.
+
+                        Foo foo = ...;
+                        Any any = Any.pack(foo);
+                        ...
+                        if (any.is(Foo.class)) {
+                          foo = any.unpack(Foo.class);
+                        }
+
+                     Example 3: Pack and unpack a message in Python.
+
+                        foo = Foo(...)
+                        any = Any()
+                        any.Pack(foo)
+                        ...
+                        if any.Is(Foo.DESCRIPTOR):
+                          any.Unpack(foo)
+                          ...
+
+                     Example 4: Pack and unpack a message in Go
+
+                         foo := &pb.Foo{...}
+                         any, err := ptypes.MarshalAny(foo)
+                         ...
+                         foo := &pb.Foo{}
+                         if err := ptypes.UnmarshalAny(any, foo); err != nil {
+                           ...
+                         }
+
+                    The pack methods provided by protobuf library will by
+                    default use
+
+                    'type.googleapis.com/full.type.name' as the type URL and the
+                    unpack
+
+                    methods only use the fully qualified type name after the
+                    last '/'
+
+                    in the type URL, for example "foo.bar.com/x/y.z" will yield
+                    type
+
+                    name "y.z".
+
+
+
+                    JSON
+
+                    ====
+
+                    The JSON representation of an `Any` value uses the regular
+
+                    representation of the deserialized, embedded message, with
+                    an
+
+                    additional field `@type` which contains the type URL.
+                    Example:
+
+                        package google.profile;
+                        message Person {
+                          string first_name = 1;
+                          string last_name = 2;
+                        }
+
+                        {
+                          "@type": "type.googleapis.com/google.profile.Person",
+                          "firstName": <string>,
+                          "lastName": <string>
+                        }
+
+                    If the embedded message type is well-known and has a custom
+                    JSON
+
+                    representation, that representation will be embedded adding
+                    a field
+
+                    `value` which holds the custom JSON in addition to the
+                    `@type`
+
+                    field. Example (for message [google.protobuf.Duration][]):
+
+                        {
+                          "@type": "type.googleapis.com/google.protobuf.Duration",
+                          "value": "1.212s"
+                        }
+      parameters:
+        - name: source
+          description: source is the source account of the payment to get.
+          in: path
+          required: true
+          type: string
+        - name: external_id
+          description: external_id is the external id of the payment to get.
+          in: path
+          required: true
+          type: string
+      tags:
+        - Query
+  /provenance/exchange/v1/payments:
+    get:
+      summary: GetAllPayments gets all payments.
+      operationId: GetAllPayments
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              payments:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    source:
+                      type: string
+                      description: >-
+                        source is the account that created this Payment. It is
+                        considered the owner of the payment.
+                    source_amount:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                        description: >-
+                          Coin defines a token with a denomination and an
+                          amount.
+
+
+                          NOTE: The amount field is an Int which implements the
+                          custom method
+
+                          signatures required by gogoproto.
+                      title: >-
+                        source_amount is the funds that the source is will pay
+                        the target in exchange for the target_amount.
+
+                        A hold will be placed on this amount in the source
+                        account until this Payment is accepted, rejected or
+                        cancelled.
+
+                        If the source_amount is zero, this Payment can be
+                        considered a "payment request."
+                    target:
+                      type: string
+                      description: >-
+                        target is the account that can accept this Payment.
+
+                        The target is the only thing allowed to change in a
+                        payment.
+
+                        I.e. it can be empty initially and updated later as
+                        needed.
+                    target_amount:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                        description: >-
+                          Coin defines a token with a denomination and an
+                          amount.
+
+
+                          NOTE: The amount field is an Int which implements the
+                          custom method
+
+                          signatures required by gogoproto.
+                      title: >-
+                        target_amount is the funds that the target will pay the
+                        source in exchange for the source_amount.
+
+                        If the target_amount is zero, this Payment can be
+                        considered a "peer-to-peer (P2P) payment."
+                    external_id:
+                      type: string
+                      description: >-
+                        external_id is used along with the source to uniquely
+                        identify this Payment.
+
+
+                        A source can only have one Payment with any given
+                        external id.
+
+                        A source can have two payments with two different
+                        external ids.
+
+                        Two different sources can each have a payment with the
+                        same external id.
+
+                        But a source cannot have two different payments each
+                        with the same external id.
+
+
+                        An external id can be reused by a source once the
+                        payment is accepted, rejected, or cancelled.
+
+
+                        The external id is limited to 100 bytes. An empty string
+                        is a valid external id.
+                  description: >-
+                    Payment represents one account's desire to trade funds with
+                    another account.
+                description: payments is all the payments on this page of results.
+              pagination:
+                description: pagination is the resulting pagination parameters.
+                type: object
+                properties:
+                  next_key:
+                    type: string
+                    format: byte
+                    description: |-
+                      next_key is the key to be passed to PageRequest.key to
+                      query the next page most efficiently. It will be empty if
+                      there are no more results.
+                  total:
+                    type: string
+                    format: uint64
+                    title: >-
+                      total is total number of results available if
+                      PageRequest.count_total
+
+                      was set, its value is undefined otherwise
+            description: >-
+              QueryGetAllPaymentsResponse is a response message for the
+              GetAllPayments query.
+        default:
+          description: An unexpected error response
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type_url:
+                      type: string
+                      description: >-
+                        A URL/resource name that uniquely identifies the type of
+                        the serialized
+
+                        protocol buffer message. This string must contain at
+                        least
+
+                        one "/" character. The last segment of the URL's path
+                        must represent
+
+                        the fully qualified name of the type (as in
+
+                        `path/google.protobuf.Duration`). The name should be in
+                        a canonical form
+
+                        (e.g., leading "." is not accepted).
+
+
+                        In practice, teams usually precompile into the binary
+                        all types that they
+
+                        expect it to use in the context of Any. However, for
+                        URLs which use the
+
+                        scheme `http`, `https`, or no scheme, one can optionally
+                        set up a type
+
+                        server that maps type URLs to message definitions as
+                        follows:
+
+
+                        * If no scheme is provided, `https` is assumed.
+
+                        * An HTTP GET on the URL must yield a
+                        [google.protobuf.Type][]
+                          value in binary format, or produce an error.
+                        * Applications are allowed to cache lookup results based
+                        on the
+                          URL, or have them precompiled into a binary to avoid any
+                          lookup. Therefore, binary compatibility needs to be preserved
+                          on changes to types. (Use versioned type names to manage
+                          breaking changes.)
+
+                        Note: this functionality is not currently available in
+                        the official
+
+                        protobuf release, and it is not used for type URLs
+                        beginning with
+
+                        type.googleapis.com.
+
+
+                        Schemes other than `http`, `https` (or the empty scheme)
+                        might be
+
+                        used with implementation specific semantics.
+                    value:
+                      type: string
+                      format: byte
+                      description: >-
+                        Must be a valid serialized protocol buffer of the above
+                        specified type.
+                  description: >-
+                    `Any` contains an arbitrary serialized protocol buffer
+                    message along with a
+
+                    URL that describes the type of the serialized message.
+
+
+                    Protobuf library provides support to pack/unpack Any values
+                    in the form
+
+                    of utility functions or additional generated methods of the
+                    Any type.
+
+
+                    Example 1: Pack and unpack a message in C++.
+
+                        Foo foo = ...;
+                        Any any;
+                        any.PackFrom(foo);
+                        ...
+                        if (any.UnpackTo(&foo)) {
+                          ...
+                        }
+
+                    Example 2: Pack and unpack a message in Java.
+
+                        Foo foo = ...;
+                        Any any = Any.pack(foo);
+                        ...
+                        if (any.is(Foo.class)) {
+                          foo = any.unpack(Foo.class);
+                        }
+
+                     Example 3: Pack and unpack a message in Python.
+
+                        foo = Foo(...)
+                        any = Any()
+                        any.Pack(foo)
+                        ...
+                        if any.Is(Foo.DESCRIPTOR):
+                          any.Unpack(foo)
+                          ...
+
+                     Example 4: Pack and unpack a message in Go
+
+                         foo := &pb.Foo{...}
+                         any, err := ptypes.MarshalAny(foo)
+                         ...
+                         foo := &pb.Foo{}
+                         if err := ptypes.UnmarshalAny(any, foo); err != nil {
+                           ...
+                         }
+
+                    The pack methods provided by protobuf library will by
+                    default use
+
+                    'type.googleapis.com/full.type.name' as the type URL and the
+                    unpack
+
+                    methods only use the fully qualified type name after the
+                    last '/'
+
+                    in the type URL, for example "foo.bar.com/x/y.z" will yield
+                    type
+
+                    name "y.z".
+
+
+
+                    JSON
+
+                    ====
+
+                    The JSON representation of an `Any` value uses the regular
+
+                    representation of the deserialized, embedded message, with
+                    an
+
+                    additional field `@type` which contains the type URL.
+                    Example:
+
+                        package google.profile;
+                        message Person {
+                          string first_name = 1;
+                          string last_name = 2;
+                        }
+
+                        {
+                          "@type": "type.googleapis.com/google.profile.Person",
+                          "firstName": <string>,
+                          "lastName": <string>
+                        }
+
+                    If the embedded message type is well-known and has a custom
+                    JSON
+
+                    representation, that representation will be embedded adding
+                    a field
+
+                    `value` which holds the custom JSON in addition to the
+                    `@type`
+
+                    field. Example (for message [google.protobuf.Duration][]):
+
+                        {
+                          "@type": "type.googleapis.com/google.protobuf.Duration",
+                          "value": "1.212s"
+                        }
+      parameters:
+        - name: pagination.key
+          description: |-
+            key is a value returned in PageResponse.next_key to begin
+            querying the next page most efficiently. Only one of offset or key
+            should be set.
+          in: query
+          required: false
+          type: string
+          format: byte
+        - name: pagination.offset
+          description: >-
+            offset is a numeric offset that can be used when key is unavailable.
+
+            It is less efficient than using key. Only one of offset or key
+            should
+
+            be set.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.limit
+          description: >-
+            limit is the total number of results to be returned in the result
+            page.
+
+            If left empty it will default to a value to be set by each app.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.count_total
+          description: >-
+            count_total is set to true  to indicate that the result set should
+            include
+
+            a count of the total number of items available for pagination in
+            UIs.
+
+            count_total is only respected when offset is used. It is ignored
+            when key
+
+            is set.
+          in: query
+          required: false
+          type: boolean
+          format: boolean
+        - name: pagination.reverse
+          description: >-
+            reverse is set to true if results are to be returned in the
+            descending order.
+
+
+            Since: cosmos-sdk 0.43
+          in: query
+          required: false
+          type: boolean
+          format: boolean
+      tags:
+        - Query
+  '/provenance/exchange/v1/payments/source/{source}':
+    get:
+      summary: GetPaymentsWithSource gets all payments with a specific source account.
+      operationId: GetPaymentsWithSource
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              payments:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    source:
+                      type: string
+                      description: >-
+                        source is the account that created this Payment. It is
+                        considered the owner of the payment.
+                    source_amount:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                        description: >-
+                          Coin defines a token with a denomination and an
+                          amount.
+
+
+                          NOTE: The amount field is an Int which implements the
+                          custom method
+
+                          signatures required by gogoproto.
+                      title: >-
+                        source_amount is the funds that the source is will pay
+                        the target in exchange for the target_amount.
+
+                        A hold will be placed on this amount in the source
+                        account until this Payment is accepted, rejected or
+                        cancelled.
+
+                        If the source_amount is zero, this Payment can be
+                        considered a "payment request."
+                    target:
+                      type: string
+                      description: >-
+                        target is the account that can accept this Payment.
+
+                        The target is the only thing allowed to change in a
+                        payment.
+
+                        I.e. it can be empty initially and updated later as
+                        needed.
+                    target_amount:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                        description: >-
+                          Coin defines a token with a denomination and an
+                          amount.
+
+
+                          NOTE: The amount field is an Int which implements the
+                          custom method
+
+                          signatures required by gogoproto.
+                      title: >-
+                        target_amount is the funds that the target will pay the
+                        source in exchange for the source_amount.
+
+                        If the target_amount is zero, this Payment can be
+                        considered a "peer-to-peer (P2P) payment."
+                    external_id:
+                      type: string
+                      description: >-
+                        external_id is used along with the source to uniquely
+                        identify this Payment.
+
+
+                        A source can only have one Payment with any given
+                        external id.
+
+                        A source can have two payments with two different
+                        external ids.
+
+                        Two different sources can each have a payment with the
+                        same external id.
+
+                        But a source cannot have two different payments each
+                        with the same external id.
+
+
+                        An external id can be reused by a source once the
+                        payment is accepted, rejected, or cancelled.
+
+
+                        The external id is limited to 100 bytes. An empty string
+                        is a valid external id.
+                  description: >-
+                    Payment represents one account's desire to trade funds with
+                    another account.
+                description: payments is all the payments with the requested source.
+              pagination:
+                description: pagination is the resulting pagination parameters.
+                type: object
+                properties:
+                  next_key:
+                    type: string
+                    format: byte
+                    description: |-
+                      next_key is the key to be passed to PageRequest.key to
+                      query the next page most efficiently. It will be empty if
+                      there are no more results.
+                  total:
+                    type: string
+                    format: uint64
+                    title: >-
+                      total is total number of results available if
+                      PageRequest.count_total
+
+                      was set, its value is undefined otherwise
+            description: >-
+              QueryGetPaymentsWithSourceResponse is a response message for the
+              GetPaymentsWithSource query.
+        default:
+          description: An unexpected error response
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type_url:
+                      type: string
+                      description: >-
+                        A URL/resource name that uniquely identifies the type of
+                        the serialized
+
+                        protocol buffer message. This string must contain at
+                        least
+
+                        one "/" character. The last segment of the URL's path
+                        must represent
+
+                        the fully qualified name of the type (as in
+
+                        `path/google.protobuf.Duration`). The name should be in
+                        a canonical form
+
+                        (e.g., leading "." is not accepted).
+
+
+                        In practice, teams usually precompile into the binary
+                        all types that they
+
+                        expect it to use in the context of Any. However, for
+                        URLs which use the
+
+                        scheme `http`, `https`, or no scheme, one can optionally
+                        set up a type
+
+                        server that maps type URLs to message definitions as
+                        follows:
+
+
+                        * If no scheme is provided, `https` is assumed.
+
+                        * An HTTP GET on the URL must yield a
+                        [google.protobuf.Type][]
+                          value in binary format, or produce an error.
+                        * Applications are allowed to cache lookup results based
+                        on the
+                          URL, or have them precompiled into a binary to avoid any
+                          lookup. Therefore, binary compatibility needs to be preserved
+                          on changes to types. (Use versioned type names to manage
+                          breaking changes.)
+
+                        Note: this functionality is not currently available in
+                        the official
+
+                        protobuf release, and it is not used for type URLs
+                        beginning with
+
+                        type.googleapis.com.
+
+
+                        Schemes other than `http`, `https` (or the empty scheme)
+                        might be
+
+                        used with implementation specific semantics.
+                    value:
+                      type: string
+                      format: byte
+                      description: >-
+                        Must be a valid serialized protocol buffer of the above
+                        specified type.
+                  description: >-
+                    `Any` contains an arbitrary serialized protocol buffer
+                    message along with a
+
+                    URL that describes the type of the serialized message.
+
+
+                    Protobuf library provides support to pack/unpack Any values
+                    in the form
+
+                    of utility functions or additional generated methods of the
+                    Any type.
+
+
+                    Example 1: Pack and unpack a message in C++.
+
+                        Foo foo = ...;
+                        Any any;
+                        any.PackFrom(foo);
+                        ...
+                        if (any.UnpackTo(&foo)) {
+                          ...
+                        }
+
+                    Example 2: Pack and unpack a message in Java.
+
+                        Foo foo = ...;
+                        Any any = Any.pack(foo);
+                        ...
+                        if (any.is(Foo.class)) {
+                          foo = any.unpack(Foo.class);
+                        }
+
+                     Example 3: Pack and unpack a message in Python.
+
+                        foo = Foo(...)
+                        any = Any()
+                        any.Pack(foo)
+                        ...
+                        if any.Is(Foo.DESCRIPTOR):
+                          any.Unpack(foo)
+                          ...
+
+                     Example 4: Pack and unpack a message in Go
+
+                         foo := &pb.Foo{...}
+                         any, err := ptypes.MarshalAny(foo)
+                         ...
+                         foo := &pb.Foo{}
+                         if err := ptypes.UnmarshalAny(any, foo); err != nil {
+                           ...
+                         }
+
+                    The pack methods provided by protobuf library will by
+                    default use
+
+                    'type.googleapis.com/full.type.name' as the type URL and the
+                    unpack
+
+                    methods only use the fully qualified type name after the
+                    last '/'
+
+                    in the type URL, for example "foo.bar.com/x/y.z" will yield
+                    type
+
+                    name "y.z".
+
+
+
+                    JSON
+
+                    ====
+
+                    The JSON representation of an `Any` value uses the regular
+
+                    representation of the deserialized, embedded message, with
+                    an
+
+                    additional field `@type` which contains the type URL.
+                    Example:
+
+                        package google.profile;
+                        message Person {
+                          string first_name = 1;
+                          string last_name = 2;
+                        }
+
+                        {
+                          "@type": "type.googleapis.com/google.profile.Person",
+                          "firstName": <string>,
+                          "lastName": <string>
+                        }
+
+                    If the embedded message type is well-known and has a custom
+                    JSON
+
+                    representation, that representation will be embedded adding
+                    a field
+
+                    `value` which holds the custom JSON in addition to the
+                    `@type`
+
+                    field. Example (for message [google.protobuf.Duration][]):
+
+                        {
+                          "@type": "type.googleapis.com/google.protobuf.Duration",
+                          "value": "1.212s"
+                        }
+      parameters:
+        - name: source
+          description: source is the source account of the payments to get.
+          in: path
+          required: true
+          type: string
+        - name: pagination.key
+          description: |-
+            key is a value returned in PageResponse.next_key to begin
+            querying the next page most efficiently. Only one of offset or key
+            should be set.
+          in: query
+          required: false
+          type: string
+          format: byte
+        - name: pagination.offset
+          description: >-
+            offset is a numeric offset that can be used when key is unavailable.
+
+            It is less efficient than using key. Only one of offset or key
+            should
+
+            be set.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.limit
+          description: >-
+            limit is the total number of results to be returned in the result
+            page.
+
+            If left empty it will default to a value to be set by each app.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.count_total
+          description: >-
+            count_total is set to true  to indicate that the result set should
+            include
+
+            a count of the total number of items available for pagination in
+            UIs.
+
+            count_total is only respected when offset is used. It is ignored
+            when key
+
+            is set.
+          in: query
+          required: false
+          type: boolean
+          format: boolean
+        - name: pagination.reverse
+          description: >-
+            reverse is set to true if results are to be returned in the
+            descending order.
+
+
+            Since: cosmos-sdk 0.43
+          in: query
+          required: false
+          type: boolean
+          format: boolean
+      tags:
+        - Query
+  '/provenance/exchange/v1/payments/target/{target}':
+    get:
+      summary: GetPaymentsWithTarget gets all payments with a specific target account.
+      operationId: GetPaymentsWithTarget
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              payments:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    source:
+                      type: string
+                      description: >-
+                        source is the account that created this Payment. It is
+                        considered the owner of the payment.
+                    source_amount:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                        description: >-
+                          Coin defines a token with a denomination and an
+                          amount.
+
+
+                          NOTE: The amount field is an Int which implements the
+                          custom method
+
+                          signatures required by gogoproto.
+                      title: >-
+                        source_amount is the funds that the source is will pay
+                        the target in exchange for the target_amount.
+
+                        A hold will be placed on this amount in the source
+                        account until this Payment is accepted, rejected or
+                        cancelled.
+
+                        If the source_amount is zero, this Payment can be
+                        considered a "payment request."
+                    target:
+                      type: string
+                      description: >-
+                        target is the account that can accept this Payment.
+
+                        The target is the only thing allowed to change in a
+                        payment.
+
+                        I.e. it can be empty initially and updated later as
+                        needed.
+                    target_amount:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                        description: >-
+                          Coin defines a token with a denomination and an
+                          amount.
+
+
+                          NOTE: The amount field is an Int which implements the
+                          custom method
+
+                          signatures required by gogoproto.
+                      title: >-
+                        target_amount is the funds that the target will pay the
+                        source in exchange for the source_amount.
+
+                        If the target_amount is zero, this Payment can be
+                        considered a "peer-to-peer (P2P) payment."
+                    external_id:
+                      type: string
+                      description: >-
+                        external_id is used along with the source to uniquely
+                        identify this Payment.
+
+
+                        A source can only have one Payment with any given
+                        external id.
+
+                        A source can have two payments with two different
+                        external ids.
+
+                        Two different sources can each have a payment with the
+                        same external id.
+
+                        But a source cannot have two different payments each
+                        with the same external id.
+
+
+                        An external id can be reused by a source once the
+                        payment is accepted, rejected, or cancelled.
+
+
+                        The external id is limited to 100 bytes. An empty string
+                        is a valid external id.
+                  description: >-
+                    Payment represents one account's desire to trade funds with
+                    another account.
+                description: payments is all the payments with the requested target.
+              pagination:
+                description: pagination is the resulting pagination parameters.
+                type: object
+                properties:
+                  next_key:
+                    type: string
+                    format: byte
+                    description: |-
+                      next_key is the key to be passed to PageRequest.key to
+                      query the next page most efficiently. It will be empty if
+                      there are no more results.
+                  total:
+                    type: string
+                    format: uint64
+                    title: >-
+                      total is total number of results available if
+                      PageRequest.count_total
+
+                      was set, its value is undefined otherwise
+            description: >-
+              QueryGetPaymentsWithTargetResponse is a response message for the
+              GetPaymentsWithTarget query.
+        default:
+          description: An unexpected error response
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    type_url:
+                      type: string
+                      description: >-
+                        A URL/resource name that uniquely identifies the type of
+                        the serialized
+
+                        protocol buffer message. This string must contain at
+                        least
+
+                        one "/" character. The last segment of the URL's path
+                        must represent
+
+                        the fully qualified name of the type (as in
+
+                        `path/google.protobuf.Duration`). The name should be in
+                        a canonical form
+
+                        (e.g., leading "." is not accepted).
+
+
+                        In practice, teams usually precompile into the binary
+                        all types that they
+
+                        expect it to use in the context of Any. However, for
+                        URLs which use the
+
+                        scheme `http`, `https`, or no scheme, one can optionally
+                        set up a type
+
+                        server that maps type URLs to message definitions as
+                        follows:
+
+
+                        * If no scheme is provided, `https` is assumed.
+
+                        * An HTTP GET on the URL must yield a
+                        [google.protobuf.Type][]
+                          value in binary format, or produce an error.
+                        * Applications are allowed to cache lookup results based
+                        on the
+                          URL, or have them precompiled into a binary to avoid any
+                          lookup. Therefore, binary compatibility needs to be preserved
+                          on changes to types. (Use versioned type names to manage
+                          breaking changes.)
+
+                        Note: this functionality is not currently available in
+                        the official
+
+                        protobuf release, and it is not used for type URLs
+                        beginning with
+
+                        type.googleapis.com.
+
+
+                        Schemes other than `http`, `https` (or the empty scheme)
+                        might be
+
+                        used with implementation specific semantics.
+                    value:
+                      type: string
+                      format: byte
+                      description: >-
+                        Must be a valid serialized protocol buffer of the above
+                        specified type.
+                  description: >-
+                    `Any` contains an arbitrary serialized protocol buffer
+                    message along with a
+
+                    URL that describes the type of the serialized message.
+
+
+                    Protobuf library provides support to pack/unpack Any values
+                    in the form
+
+                    of utility functions or additional generated methods of the
+                    Any type.
+
+
+                    Example 1: Pack and unpack a message in C++.
+
+                        Foo foo = ...;
+                        Any any;
+                        any.PackFrom(foo);
+                        ...
+                        if (any.UnpackTo(&foo)) {
+                          ...
+                        }
+
+                    Example 2: Pack and unpack a message in Java.
+
+                        Foo foo = ...;
+                        Any any = Any.pack(foo);
+                        ...
+                        if (any.is(Foo.class)) {
+                          foo = any.unpack(Foo.class);
+                        }
+
+                     Example 3: Pack and unpack a message in Python.
+
+                        foo = Foo(...)
+                        any = Any()
+                        any.Pack(foo)
+                        ...
+                        if any.Is(Foo.DESCRIPTOR):
+                          any.Unpack(foo)
+                          ...
+
+                     Example 4: Pack and unpack a message in Go
+
+                         foo := &pb.Foo{...}
+                         any, err := ptypes.MarshalAny(foo)
+                         ...
+                         foo := &pb.Foo{}
+                         if err := ptypes.UnmarshalAny(any, foo); err != nil {
+                           ...
+                         }
+
+                    The pack methods provided by protobuf library will by
+                    default use
+
+                    'type.googleapis.com/full.type.name' as the type URL and the
+                    unpack
+
+                    methods only use the fully qualified type name after the
+                    last '/'
+
+                    in the type URL, for example "foo.bar.com/x/y.z" will yield
+                    type
+
+                    name "y.z".
+
+
+
+                    JSON
+
+                    ====
+
+                    The JSON representation of an `Any` value uses the regular
+
+                    representation of the deserialized, embedded message, with
+                    an
+
+                    additional field `@type` which contains the type URL.
+                    Example:
+
+                        package google.profile;
+                        message Person {
+                          string first_name = 1;
+                          string last_name = 2;
+                        }
+
+                        {
+                          "@type": "type.googleapis.com/google.profile.Person",
+                          "firstName": <string>,
+                          "lastName": <string>
+                        }
+
+                    If the embedded message type is well-known and has a custom
+                    JSON
+
+                    representation, that representation will be embedded adding
+                    a field
+
+                    `value` which holds the custom JSON in addition to the
+                    `@type`
+
+                    field. Example (for message [google.protobuf.Duration][]):
+
+                        {
+                          "@type": "type.googleapis.com/google.protobuf.Duration",
+                          "value": "1.212s"
+                        }
+      parameters:
+        - name: target
+          description: target is the target account of the payments to get.
+          in: path
+          required: true
+          type: string
+        - name: pagination.key
+          description: |-
+            key is a value returned in PageResponse.next_key to begin
+            querying the next page most efficiently. Only one of offset or key
+            should be set.
+          in: query
+          required: false
+          type: string
+          format: byte
+        - name: pagination.offset
+          description: >-
+            offset is a numeric offset that can be used when key is unavailable.
+
+            It is less efficient than using key. Only one of offset or key
+            should
+
+            be set.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.limit
+          description: >-
+            limit is the total number of results to be returned in the result
+            page.
+
+            If left empty it will default to a value to be set by each app.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.count_total
+          description: >-
+            count_total is set to true  to indicate that the result set should
+            include
+
+            a count of the total number of items available for pagination in
+            UIs.
+
+            count_total is only respected when offset is used. It is ignored
+            when key
+
+            is set.
+          in: query
+          required: false
+          type: boolean
+          format: boolean
+        - name: pagination.reverse
+          description: >-
+            reverse is set to true if results are to be returned in the
+            descending order.
+
+
+            Since: cosmos-sdk 0.43
+          in: query
+          required: false
+          type: boolean
+          format: boolean
       tags:
         - Query
   /provenance/exchange/v1/validate/create_market:
@@ -94761,7 +97184,135 @@ definitions:
             DenomSplit associates a coin denomination with an amount the
             exchange receives for that denom.
         description: denom_splits are the denom-specific amounts the exchange receives.
+      fee_create_payment_flat:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        description: >-
+          fee_create_payment_flat is the flat fee options for creating a
+          payment.
+
+          If the source amount is not zero then one of these fee entries is
+          required to create the payment.
+
+          This field is currently limited to zero or one entries.
+      fee_accept_payment_flat:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        description: >-
+          fee_accept_payment_flat is the flat fee options for accepting a
+          payment.
+
+          If the target amount is not zero then one of these fee entries is
+          required to accept the payment.
+
+          This field is currently limited to zero or one entries.
     description: Params is a representation of the exchange module parameters.
+  provenance.exchange.v1.Payment:
+    type: object
+    properties:
+      source:
+        type: string
+        description: >-
+          source is the account that created this Payment. It is considered the
+          owner of the payment.
+      source_amount:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        title: >-
+          source_amount is the funds that the source is will pay the target in
+          exchange for the target_amount.
+
+          A hold will be placed on this amount in the source account until this
+          Payment is accepted, rejected or cancelled.
+
+          If the source_amount is zero, this Payment can be considered a
+          "payment request."
+      target:
+        type: string
+        description: |-
+          target is the account that can accept this Payment.
+          The target is the only thing allowed to change in a payment.
+          I.e. it can be empty initially and updated later as needed.
+      target_amount:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        title: >-
+          target_amount is the funds that the target will pay the source in
+          exchange for the source_amount.
+
+          If the target_amount is zero, this Payment can be considered a
+          "peer-to-peer (P2P) payment."
+      external_id:
+        type: string
+        description: >-
+          external_id is used along with the source to uniquely identify this
+          Payment.
+
+
+          A source can only have one Payment with any given external id.
+
+          A source can have two payments with two different external ids.
+
+          Two different sources can each have a payment with the same external
+          id.
+
+          But a source cannot have two different payments each with the same
+          external id.
+
+
+          An external id can be reused by a source once the payment is accepted,
+          rejected, or cancelled.
+
+
+          The external id is limited to 100 bytes. An empty string is a valid
+          external id.
+    description: >-
+      Payment represents one account's desire to trade funds with another
+      account.
   provenance.exchange.v1.Permission:
     type: string
     enum:
@@ -95285,6 +97836,124 @@ definitions:
               was set, its value is undefined otherwise
     description: >-
       QueryGetAllOrdersResponse is a response message for the GetAllOrders
+      query.
+  provenance.exchange.v1.QueryGetAllPaymentsResponse:
+    type: object
+    properties:
+      payments:
+        type: array
+        items:
+          type: object
+          properties:
+            source:
+              type: string
+              description: >-
+                source is the account that created this Payment. It is
+                considered the owner of the payment.
+            source_amount:
+              type: array
+              items:
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+                description: >-
+                  Coin defines a token with a denomination and an amount.
+
+
+                  NOTE: The amount field is an Int which implements the custom
+                  method
+
+                  signatures required by gogoproto.
+              title: >-
+                source_amount is the funds that the source is will pay the
+                target in exchange for the target_amount.
+
+                A hold will be placed on this amount in the source account until
+                this Payment is accepted, rejected or cancelled.
+
+                If the source_amount is zero, this Payment can be considered a
+                "payment request."
+            target:
+              type: string
+              description: |-
+                target is the account that can accept this Payment.
+                The target is the only thing allowed to change in a payment.
+                I.e. it can be empty initially and updated later as needed.
+            target_amount:
+              type: array
+              items:
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+                description: >-
+                  Coin defines a token with a denomination and an amount.
+
+
+                  NOTE: The amount field is an Int which implements the custom
+                  method
+
+                  signatures required by gogoproto.
+              title: >-
+                target_amount is the funds that the target will pay the source
+                in exchange for the source_amount.
+
+                If the target_amount is zero, this Payment can be considered a
+                "peer-to-peer (P2P) payment."
+            external_id:
+              type: string
+              description: >-
+                external_id is used along with the source to uniquely identify
+                this Payment.
+
+
+                A source can only have one Payment with any given external id.
+
+                A source can have two payments with two different external ids.
+
+                Two different sources can each have a payment with the same
+                external id.
+
+                But a source cannot have two different payments each with the
+                same external id.
+
+
+                An external id can be reused by a source once the payment is
+                accepted, rejected, or cancelled.
+
+
+                The external id is limited to 100 bytes. An empty string is a
+                valid external id.
+          description: >-
+            Payment represents one account's desire to trade funds with another
+            account.
+        description: payments is all the payments on this page of results.
+      pagination:
+        description: pagination is the resulting pagination parameters.
+        type: object
+        properties:
+          next_key:
+            type: string
+            format: byte
+            description: |-
+              next_key is the key to be passed to PageRequest.key to
+              query the next page most efficiently. It will be empty if
+              there are no more results.
+          total:
+            type: string
+            format: uint64
+            title: >-
+              total is total number of results available if
+              PageRequest.count_total
+
+              was set, its value is undefined otherwise
+    description: >-
+      QueryGetAllPaymentsResponse is a response message for the GetAllPayments
       query.
   provenance.exchange.v1.QueryGetAssetOrdersResponse:
     type: object
@@ -96726,6 +99395,334 @@ definitions:
     description: >-
       QueryGetOwnerOrdersResponse is a response message for the GetOwnerOrders
       query.
+  provenance.exchange.v1.QueryGetPaymentResponse:
+    type: object
+    properties:
+      payment:
+        description: payment is the info on the requested payment.
+        type: object
+        properties:
+          source:
+            type: string
+            description: >-
+              source is the account that created this Payment. It is considered
+              the owner of the payment.
+          source_amount:
+            type: array
+            items:
+              type: object
+              properties:
+                denom:
+                  type: string
+                amount:
+                  type: string
+              description: >-
+                Coin defines a token with a denomination and an amount.
+
+
+                NOTE: The amount field is an Int which implements the custom
+                method
+
+                signatures required by gogoproto.
+            title: >-
+              source_amount is the funds that the source is will pay the target
+              in exchange for the target_amount.
+
+              A hold will be placed on this amount in the source account until
+              this Payment is accepted, rejected or cancelled.
+
+              If the source_amount is zero, this Payment can be considered a
+              "payment request."
+          target:
+            type: string
+            description: |-
+              target is the account that can accept this Payment.
+              The target is the only thing allowed to change in a payment.
+              I.e. it can be empty initially and updated later as needed.
+          target_amount:
+            type: array
+            items:
+              type: object
+              properties:
+                denom:
+                  type: string
+                amount:
+                  type: string
+              description: >-
+                Coin defines a token with a denomination and an amount.
+
+
+                NOTE: The amount field is an Int which implements the custom
+                method
+
+                signatures required by gogoproto.
+            title: >-
+              target_amount is the funds that the target will pay the source in
+              exchange for the source_amount.
+
+              If the target_amount is zero, this Payment can be considered a
+              "peer-to-peer (P2P) payment."
+          external_id:
+            type: string
+            description: >-
+              external_id is used along with the source to uniquely identify
+              this Payment.
+
+
+              A source can only have one Payment with any given external id.
+
+              A source can have two payments with two different external ids.
+
+              Two different sources can each have a payment with the same
+              external id.
+
+              But a source cannot have two different payments each with the same
+              external id.
+
+
+              An external id can be reused by a source once the payment is
+              accepted, rejected, or cancelled.
+
+
+              The external id is limited to 100 bytes. An empty string is a
+              valid external id.
+    description: QueryGetPaymentResponse is a response message for the GetPayment query.
+  provenance.exchange.v1.QueryGetPaymentsWithSourceResponse:
+    type: object
+    properties:
+      payments:
+        type: array
+        items:
+          type: object
+          properties:
+            source:
+              type: string
+              description: >-
+                source is the account that created this Payment. It is
+                considered the owner of the payment.
+            source_amount:
+              type: array
+              items:
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+                description: >-
+                  Coin defines a token with a denomination and an amount.
+
+
+                  NOTE: The amount field is an Int which implements the custom
+                  method
+
+                  signatures required by gogoproto.
+              title: >-
+                source_amount is the funds that the source is will pay the
+                target in exchange for the target_amount.
+
+                A hold will be placed on this amount in the source account until
+                this Payment is accepted, rejected or cancelled.
+
+                If the source_amount is zero, this Payment can be considered a
+                "payment request."
+            target:
+              type: string
+              description: |-
+                target is the account that can accept this Payment.
+                The target is the only thing allowed to change in a payment.
+                I.e. it can be empty initially and updated later as needed.
+            target_amount:
+              type: array
+              items:
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+                description: >-
+                  Coin defines a token with a denomination and an amount.
+
+
+                  NOTE: The amount field is an Int which implements the custom
+                  method
+
+                  signatures required by gogoproto.
+              title: >-
+                target_amount is the funds that the target will pay the source
+                in exchange for the source_amount.
+
+                If the target_amount is zero, this Payment can be considered a
+                "peer-to-peer (P2P) payment."
+            external_id:
+              type: string
+              description: >-
+                external_id is used along with the source to uniquely identify
+                this Payment.
+
+
+                A source can only have one Payment with any given external id.
+
+                A source can have two payments with two different external ids.
+
+                Two different sources can each have a payment with the same
+                external id.
+
+                But a source cannot have two different payments each with the
+                same external id.
+
+
+                An external id can be reused by a source once the payment is
+                accepted, rejected, or cancelled.
+
+
+                The external id is limited to 100 bytes. An empty string is a
+                valid external id.
+          description: >-
+            Payment represents one account's desire to trade funds with another
+            account.
+        description: payments is all the payments with the requested source.
+      pagination:
+        description: pagination is the resulting pagination parameters.
+        type: object
+        properties:
+          next_key:
+            type: string
+            format: byte
+            description: |-
+              next_key is the key to be passed to PageRequest.key to
+              query the next page most efficiently. It will be empty if
+              there are no more results.
+          total:
+            type: string
+            format: uint64
+            title: >-
+              total is total number of results available if
+              PageRequest.count_total
+
+              was set, its value is undefined otherwise
+    description: >-
+      QueryGetPaymentsWithSourceResponse is a response message for the
+      GetPaymentsWithSource query.
+  provenance.exchange.v1.QueryGetPaymentsWithTargetResponse:
+    type: object
+    properties:
+      payments:
+        type: array
+        items:
+          type: object
+          properties:
+            source:
+              type: string
+              description: >-
+                source is the account that created this Payment. It is
+                considered the owner of the payment.
+            source_amount:
+              type: array
+              items:
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+                description: >-
+                  Coin defines a token with a denomination and an amount.
+
+
+                  NOTE: The amount field is an Int which implements the custom
+                  method
+
+                  signatures required by gogoproto.
+              title: >-
+                source_amount is the funds that the source is will pay the
+                target in exchange for the target_amount.
+
+                A hold will be placed on this amount in the source account until
+                this Payment is accepted, rejected or cancelled.
+
+                If the source_amount is zero, this Payment can be considered a
+                "payment request."
+            target:
+              type: string
+              description: |-
+                target is the account that can accept this Payment.
+                The target is the only thing allowed to change in a payment.
+                I.e. it can be empty initially and updated later as needed.
+            target_amount:
+              type: array
+              items:
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+                description: >-
+                  Coin defines a token with a denomination and an amount.
+
+
+                  NOTE: The amount field is an Int which implements the custom
+                  method
+
+                  signatures required by gogoproto.
+              title: >-
+                target_amount is the funds that the target will pay the source
+                in exchange for the source_amount.
+
+                If the target_amount is zero, this Payment can be considered a
+                "peer-to-peer (P2P) payment."
+            external_id:
+              type: string
+              description: >-
+                external_id is used along with the source to uniquely identify
+                this Payment.
+
+
+                A source can only have one Payment with any given external id.
+
+                A source can have two payments with two different external ids.
+
+                Two different sources can each have a payment with the same
+                external id.
+
+                But a source cannot have two different payments each with the
+                same external id.
+
+
+                An external id can be reused by a source once the payment is
+                accepted, rejected, or cancelled.
+
+
+                The external id is limited to 100 bytes. An empty string is a
+                valid external id.
+          description: >-
+            Payment represents one account's desire to trade funds with another
+            account.
+        description: payments is all the payments with the requested target.
+      pagination:
+        description: pagination is the resulting pagination parameters.
+        type: object
+        properties:
+          next_key:
+            type: string
+            format: byte
+            description: |-
+              next_key is the key to be passed to PageRequest.key to
+              query the next page most efficiently. It will be empty if
+              there are no more results.
+          total:
+            type: string
+            format: uint64
+            title: >-
+              total is total number of results available if
+              PageRequest.count_total
+
+              was set, its value is undefined otherwise
+    description: >-
+      QueryGetPaymentsWithTargetResponse is a response message for the
+      GetPaymentsWithTarget query.
   provenance.exchange.v1.QueryOrderFeeCalcResponse:
     type: object
     properties:
@@ -96846,7 +99843,93 @@ definitions:
                 DenomSplit associates a coin denomination with an amount the
                 exchange receives for that denom.
             description: denom_splits are the denom-specific amounts the exchange receives.
+          fee_create_payment_flat:
+            type: array
+            items:
+              type: object
+              properties:
+                denom:
+                  type: string
+                amount:
+                  type: string
+              description: >-
+                Coin defines a token with a denomination and an amount.
+
+
+                NOTE: The amount field is an Int which implements the custom
+                method
+
+                signatures required by gogoproto.
+            description: >-
+              fee_create_payment_flat is the flat fee options for creating a
+              payment.
+
+              If the source amount is not zero then one of these fee entries is
+              required to create the payment.
+
+              This field is currently limited to zero or one entries.
+          fee_accept_payment_flat:
+            type: array
+            items:
+              type: object
+              properties:
+                denom:
+                  type: string
+                amount:
+                  type: string
+              description: >-
+                Coin defines a token with a denomination and an amount.
+
+
+                NOTE: The amount field is an Int which implements the custom
+                method
+
+                signatures required by gogoproto.
+            description: >-
+              fee_accept_payment_flat is the flat fee options for accepting a
+              payment.
+
+              If the target amount is not zero then one of these fee entries is
+              required to accept the payment.
+
+              This field is currently limited to zero or one entries.
     description: QueryParamsResponse is a response message for the Params query.
+  provenance.exchange.v1.QueryPaymentFeeCalcResponse:
+    type: object
+    properties:
+      fee_create:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        description: fee_create is the fee required to create the provided payment.
+      fee_accept:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        description: fee_accept is the fee required to accept the provided payment.
+    description: >-
+      QueryPaymentFeeCalcResponse is a response message for the PaymentFeeCalc
+      query.
   provenance.exchange.v1.QueryValidateCreateMarketResponse:
     type: object
     properties:
@@ -96910,9 +99993,24 @@ definitions:
     description: >-
       QueryValidateMarketResponse is a response message for the ValidateMarket
       query.
+  provenance.exchange.v1.MsgAcceptPaymentResponse:
+    type: object
+    description: >-
+      MsgAcceptPaymentResponse is a response message for the AcceptPayment
+      endpoint.
   provenance.exchange.v1.MsgCancelOrderResponse:
     type: object
     description: MsgCancelOrderResponse is a response message for the CancelOrder endpoint.
+  provenance.exchange.v1.MsgCancelPaymentsResponse:
+    type: object
+    description: >-
+      MsgCancelPaymentsResponse is a response message for the CancelPayments
+      endpoint.
+  provenance.exchange.v1.MsgChangePaymentTargetResponse:
+    type: object
+    description: >-
+      MsgChangePaymentTargetResponse is a response message for the
+      ChangePaymentTarget endpoint.
   provenance.exchange.v1.MsgCommitFundsResponse:
     type: object
     description: MsgCommitFundsResponse is a response message for the CommitFunds endpoint.
@@ -96932,6 +100030,11 @@ definitions:
         format: uint64
         description: order_id is the id of the order created.
     description: MsgCreateBidResponse is a response message for the CreateBid endpoint.
+  provenance.exchange.v1.MsgCreatePaymentResponse:
+    type: object
+    description: >-
+      MsgCreatePaymentResponse is a response message for the CreatePayment
+      endpoint.
   provenance.exchange.v1.MsgFillAsksResponse:
     type: object
     description: MsgFillAsksResponse is a response message for the FillAsks endpoint.
@@ -97025,6 +100128,16 @@ definitions:
     type: object
     description: >-
       MsgMarketWithdrawResponse is a response message for the MarketWithdraw
+      endpoint.
+  provenance.exchange.v1.MsgRejectPaymentResponse:
+    type: object
+    description: >-
+      MsgRejectPaymentResponse is a response message for the RejectPayment
+      endpoint.
+  provenance.exchange.v1.MsgRejectPaymentsResponse:
+    type: object
+    description: >-
+      MsgRejectPaymentsResponse is a response message for the RejectPayments
       endpoint.
   provenance.hold.v1.AccountHold:
     type: object
