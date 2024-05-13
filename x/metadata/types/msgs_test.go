@@ -1,7 +1,6 @@
-package types
+package types_test
 
 import (
-	"encoding/hex"
 	"fmt"
 	"strings"
 	"testing"
@@ -9,20 +8,17 @@ import (
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"gopkg.in/yaml.v2"
+	"sigs.k8s.io/yaml"
 
 	"github.com/cosmos/cosmos-sdk/codec"
 	cdctypes "github.com/cosmos/cosmos-sdk/codec/types"
 	sdk "github.com/cosmos/cosmos-sdk/types"
-)
 
-func ownerPartyList(addresses ...string) []Party {
-	retval := make([]Party, len(addresses))
-	for i, addr := range addresses {
-		retval[i] = Party{Address: addr, Role: PartyType_PARTY_TYPE_OWNER}
-	}
-	return retval
-}
+	"github.com/provenance-io/provenance/app"
+	"github.com/provenance-io/provenance/testutil"
+
+	. "github.com/provenance-io/provenance/x/metadata/types"
+)
 
 // getTypeName gets just the type name of the provided thing e.g "MsgWriteScopeRequest".
 func getTypeName(thing interface{}) string {
@@ -34,240 +30,124 @@ func getTypeName(thing interface{}) string {
 	return rv[lastDot+1:]
 }
 
-func TestAllMsgsGetSigners(t *testing.T) {
-	addr1 := sdk.AccAddress("addr1_______________")
-	addr2 := sdk.AccAddress("addr2_______________")
-	addr3 := sdk.AccAddress("addr3_______________")
+// cdc holds a fully built codec.
+// Do not use this variable directly, instead use the GetCdc function to get it.
+var cdc *codec.ProtoCodec
 
-	badAddrStr := "badaddr"
-	badAddrErr := "decoding bech32 failed: invalid bech32 string length 7"
-	emptyAddrErr := "empty address string is not allowed"
-
-	multiSignerMsgMakers := []func(signers []string) MetadataMsg{
-		func(signers []string) MetadataMsg { return &MsgWriteScopeRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgDeleteScopeRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgAddScopeDataAccessRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgDeleteScopeDataAccessRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgAddScopeOwnerRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgDeleteScopeOwnerRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgUpdateValueOwnersRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgMigrateValueOwnerRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgWriteSessionRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgWriteRecordRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgDeleteRecordRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgWriteScopeSpecificationRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgDeleteScopeSpecificationRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgWriteContractSpecificationRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgDeleteContractSpecificationRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgAddContractSpecToScopeSpecRequest{Signers: signers} },
-		func(signers []string) MetadataMsg {
-			return &MsgDeleteContractSpecFromScopeSpecRequest{Signers: signers}
-		},
-		func(signers []string) MetadataMsg { return &MsgWriteRecordSpecificationRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgDeleteRecordSpecificationRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgSetAccountDataRequest{Signers: signers} },
-		func(signers []string) MetadataMsg { return &MsgAddNetAssetValuesRequest{Signers: signers} },
+// GetCdc returns the codec, creating it if needed.
+func GetCdc(t *testing.T) *codec.ProtoCodec {
+	if cdc == nil {
+		encCfg := app.MakeTestEncodingConfig(t)
+		cdc = codec.NewProtoCodec(encCfg.InterfaceRegistry)
 	}
+	return cdc
+}
 
-	singleSignerMsgMakers := []func(signer string) MetadataMsg{
-		func(signer string) MetadataMsg {
+func TestAllMsgsGetSigners(t *testing.T) {
+	singleSignerMsgMakers := []testutil.MsgMaker{
+		func(signer string) sdk.Msg {
 			return &MsgBindOSLocatorRequest{Locator: ObjectStoreLocator{Owner: signer}}
 		},
-		func(signer string) MetadataMsg {
+		func(signer string) sdk.Msg {
 			return &MsgDeleteOSLocatorRequest{Locator: ObjectStoreLocator{Owner: signer}}
 		},
-		func(signer string) MetadataMsg {
+		func(signer string) sdk.Msg {
 			return &MsgModifyOSLocatorRequest{Locator: ObjectStoreLocator{Owner: signer}}
 		},
 	}
 
-	multiSignerCases := []struct {
-		name       string
-		msgSigners []string
-		expSigners []sdk.AccAddress
-		expPanic   string
-	}{
-		{
-			name:       "no signers",
-			msgSigners: []string{},
-			expSigners: []sdk.AccAddress{},
+	multiSignerMsgMakers := []testutil.MsgMakerMulti{
+		func(signers []string) sdk.Msg { return &MsgWriteScopeRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgDeleteScopeRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgAddScopeDataAccessRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgDeleteScopeDataAccessRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgAddScopeOwnerRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgDeleteScopeOwnerRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgUpdateValueOwnersRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgMigrateValueOwnerRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgWriteSessionRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgWriteRecordRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgDeleteRecordRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgWriteScopeSpecificationRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgDeleteScopeSpecificationRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgWriteContractSpecificationRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgDeleteContractSpecificationRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgAddContractSpecToScopeSpecRequest{Signers: signers} },
+		func(signers []string) sdk.Msg {
+			return &MsgDeleteContractSpecFromScopeSpecRequest{Signers: signers}
 		},
-		{
-			name:       "one good signer",
-			msgSigners: []string{addr1.String()},
-			expSigners: []sdk.AccAddress{addr1},
-		},
-		{
-			name:       "one bad signer",
-			msgSigners: []string{badAddrStr},
-			expPanic:   badAddrErr,
-		},
-		{
-			name:       "three good signers",
-			msgSigners: []string{addr1.String(), addr2.String(), addr3.String()},
-			expSigners: []sdk.AccAddress{addr1, addr2, addr3},
-		},
-		{
-			name:       "three signers 1st bad",
-			msgSigners: []string{badAddrStr, addr2.String(), addr3.String()},
-			expPanic:   badAddrErr,
-		},
-		{
-			name:       "three signers 2nd bad",
-			msgSigners: []string{addr1.String(), badAddrStr, addr3.String()},
-			expPanic:   badAddrErr,
-		},
-		{
-			name:       "three signers 3rd bad",
-			msgSigners: []string{addr1.String(), addr2.String(), badAddrStr},
-			expPanic:   badAddrErr,
-		},
+		func(signers []string) sdk.Msg { return &MsgWriteRecordSpecificationRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgDeleteRecordSpecificationRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgSetAccountDataRequest{Signers: signers} },
+		func(signers []string) sdk.Msg { return &MsgAddNetAssetValuesRequest{Signers: signers} },
 	}
 
-	singleSignerCases := []struct {
-		name       string
-		msgSigner  string
-		expSigners []sdk.AccAddress
-		expPanic   string
-	}{
-		{
-			name:      "no signer",
-			msgSigner: "",
-			expPanic:  emptyAddrErr,
-		},
-		{
-			name:       "good signer",
-			msgSigner:  addr1.String(),
-			expSigners: []sdk.AccAddress{addr1},
-		},
-		{
-			name:      "bad signer",
-			msgSigner: badAddrStr,
-			expPanic:  badAddrErr,
-		},
-	}
-
-	type testCase struct {
-		name           string
-		msg            MetadataMsg
-		expSigners     []sdk.AccAddress
-		expPanic       string
-		expSignersStrs []string
-	}
-
-	var tests []testCase
-	hasMaker := make(map[string]bool)
-
-	for _, msgMaker := range multiSignerMsgMakers {
-		typeName := getTypeName(msgMaker(nil))
-		hasMaker[typeName] = true
-		for _, tc := range multiSignerCases {
-			tests = append(tests, testCase{
-				name:           typeName + " " + tc.name,
-				msg:            msgMaker(tc.msgSigners),
-				expSigners:     tc.expSigners,
-				expPanic:       tc.expPanic,
-				expSignersStrs: tc.msgSigners,
-			})
-		}
-	}
-
-	for _, msgMaker := range singleSignerMsgMakers {
-		typeName := getTypeName(msgMaker(""))
-		hasMaker[typeName] = true
-		for _, tc := range singleSignerCases {
-			tests = append(tests, testCase{
-				name:           typeName + " " + tc.name,
-				msg:            msgMaker(tc.msgSigner),
-				expSigners:     tc.expSigners,
-				expPanic:       tc.expPanic,
-				expSignersStrs: []string{tc.msgSigner},
-			})
-		}
-	}
-
-	for _, tc := range tests {
-		t.Run(tc.name, func(t *testing.T) {
-			var signers []sdk.AccAddress
-			testGetSigners := func() {
-				signers = tc.msg.GetSigners()
-			}
-			if len(tc.expPanic) > 0 {
-				require.PanicsWithError(t, tc.expPanic, testGetSigners, "GetSigners")
-			} else {
-				require.NotPanics(t, testGetSigners, "GetSigners")
-				assert.Equal(t, tc.expSigners, signers, "GetSigners")
-			}
-
-			var signersStrs []string
-			testGetSignerStrs := func() {
-				signersStrs = tc.msg.GetSignerStrs()
-			}
-			require.NotPanics(t, testGetSignerStrs, "GetSignerStrs")
-			assert.Equal(t, tc.expSignersStrs, signersStrs, "GetSignerStrs")
-		})
-	}
-
-	// Make sure all of the GetSigners and GetSignerStrs funcs are tested.
-	t.Run("all msgs have test case", func(t *testing.T) {
-		for _, msg := range allRequestMsgs {
-			typeName := getTypeName(msg)
-			// If this fails, a maker needs to be defined above for the missing msg type.
-			if !assert.True(t, hasMaker[typeName], "hasMaker[%q]", typeName) {
-				t.Logf("Also make sure that a TypeURL%s is defined in msg.go = %q", typeName, sdk.MsgTypeURL(msg))
-			}
-		}
-	})
+	testutil.RunGetSignersTests(t, AllRequestMsgs, singleSignerMsgMakers, multiSignerMsgMakers)
 }
 
 func TestWriteScopeRoute(t *testing.T) {
 	var scope = &Scope{
 		ScopeId:           ScopeMetadataAddress(uuid.MustParse("8d80b25a-c089-4446-956e-5d08cfe3e1a5")),
 		SpecificationId:   ScopeSpecMetadataAddress(uuid.MustParse("22fc17a6-40dd-4d68-a95b-ec94e7572a09")),
-		Owners:            ownerPartyList("data_owner"),
+		Owners:            OwnerPartyList("data_owner"),
 		DataAccess:        []string{"data_accessor"},
 		ValueOwnerAddress: "value_owner",
 	}
 	var msg = NewMsgWriteScopeRequest(*scope, []string{}, 0)
 
 	require.Equal(t, sdk.MsgTypeURL(msg), "/provenance.metadata.v1.MsgWriteScopeRequest")
+
+	expectedJSON := "{" +
+		"\"scope\":{" +
+		"\"scope_id\":\"scope1qzxcpvj6czy5g354dews3nlruxjsahhnsp\"," +
+		"\"specification_id\":\"scopespec1qs30c9axgrw5669ft0kffe6h9gysfe58v3\"," +
+		"\"owners\":[{\"address\":\"data_owner\",\"role\":\"PARTY_TYPE_OWNER\",\"optional\":false}]," +
+		"\"data_access\":[\"data_accessor\"]," +
+		"\"value_owner_address\":\"value_owner\"," +
+		"\"require_party_rollup\":false" +
+		"}," +
+		"\"signers\":[]," +
+		"\"scope_uuid\":\"\"," +
+		"\"spec_uuid\":\"\"," +
+		"\"usd_mills\":\"0\"" +
+		"}"
+
 	expectedYaml := `scope:
-  scope_id: scope1qzxcpvj6czy5g354dews3nlruxjsahhnsp
-  specification_id: scopespec1qs30c9axgrw5669ft0kffe6h9gysfe58v3
-  owners:
-  - address: data_owner
-    role: 5
-    optional: false
   data_access:
   - data_accessor
-  value_owner_address: value_owner
+  owners:
+  - address: data_owner
+    optional: false
+    role: PARTY_TYPE_OWNER
   require_party_rollup: false
-signers: []
+  scope_id: scope1qzxcpvj6czy5g354dews3nlruxjsahhnsp
+  specification_id: scopespec1qs30c9axgrw5669ft0kffe6h9gysfe58v3
+  value_owner_address: value_owner
 scope_uuid: ""
+signers: []
 spec_uuid: ""
-usdmills: 0
+usd_mills: "0"
 `
-	bz, err := yaml.Marshal(msg)
-	require.NoError(t, err, "yaml.Marshal(msg)")
-	assert.Equal(t, expectedYaml, string(bz), "scope as yaml")
+	jsonBZ, err := GetCdc(t).MarshalJSON(msg)
+	require.NoError(t, err, "MarshalJSON(msg)")
+	assert.Equal(t, expectedJSON, string(jsonBZ), "scope as json")
 
-	bz, err = ModuleCdc.MarshalJSON(msg)
-	require.NoError(t, err, "ModuleCdc.MarshalJSON(msg)")
-	assert.Equal(t, "{\"scope\":{\"scope_id\":\"scope1qzxcpvj6czy5g354dews3nlruxjsahhnsp\",\"specification_id\":\"scopespec1qs30c9axgrw5669ft0kffe6h9gysfe58v3\",\"owners\":[{\"address\":\"data_owner\",\"role\":\"PARTY_TYPE_OWNER\",\"optional\":false}],\"data_access\":[\"data_accessor\"],\"value_owner_address\":\"value_owner\",\"require_party_rollup\":false},\"signers\":[],\"scope_uuid\":\"\",\"spec_uuid\":\"\",\"usd_mills\":\"0\"}", string(bz))
+	yamlBZ, err := yaml.JSONToYAML(jsonBZ)
+	require.NoError(t, err, "yaml.JSONToYAML(jsonBZ)")
+	assert.Equal(t, expectedYaml, string(yamlBZ), "scope as yaml")
 }
 
 func TestWriteScopeValidation(t *testing.T) {
 	var scope = &Scope{
 		ScopeId:           ScopeMetadataAddress(uuid.MustParse("8d80b25a-c089-4446-956e-5d08cfe3e1a5")),
 		SpecificationId:   ScopeSpecMetadataAddress(uuid.MustParse("22fc17a6-40dd-4d68-a95b-ec94e7572a09")),
-		Owners:            ownerPartyList("data_owner"),
+		Owners:            OwnerPartyList("data_owner"),
 		DataAccess:        []string{"data_accessor"},
 		ValueOwnerAddress: "value_owner",
 	}
 	var msg = NewMsgWriteScopeRequest(*scope, []string{"invalid"}, 0)
 	err := msg.ValidateBasic()
 	require.EqualError(t, err, "invalid scope owners: invalid party address [data_owner]: decoding bech32 failed: invalid separator index -1")
-	require.Panics(t, func() { msg.GetSigners() }, "panics due to invalid addresses")
 
 	err = msg.Scope.ValidateBasic()
 	require.Error(t, err, "invalid addresses")
@@ -286,17 +166,12 @@ func TestWriteScopeValidation(t *testing.T) {
 	msg.Scope = Scope{
 		ScopeId:         ScopeMetadataAddress(uuid.MustParse("8d80b25a-c089-4446-956e-5d08cfe3e1a5")),
 		SpecificationId: ScopeSpecMetadataAddress(uuid.MustParse("22fc17a6-40dd-4d68-a95b-ec94e7572a09")),
-		Owners:          ownerPartyList("cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck"),
+		Owners:          OwnerPartyList("cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck"),
 		DataAccess:      []string{},
 	}
 	msg.Signers = []string{"cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck"}
 	err = msg.Scope.ValidateBasic()
 	require.NoError(t, err, "valid add scope request")
-	requiredSigners := msg.GetSigners()
-	require.Equal(t, 1, len(requiredSigners))
-	x, err := hex.DecodeString("85EA54E8598B27EC37EAEEEEA44F1E78A9B5E671")
-	require.NoError(t, err)
-	require.Equal(t, sdk.AccAddress(x), requiredSigners[0])
 }
 
 func TestAddScopeDataAccessValidateBasic(t *testing.T) {
@@ -873,11 +748,10 @@ func TestBindOSLocator(t *testing.T) {
 
 	err := bindRequestMsg.ValidateBasic()
 	require.NoError(t, err)
-	signers := bindRequestMsg.GetSigners()
-	require.Equal(t, "cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck", signers[0].String())
+
 	require.Equal(t, "/provenance.metadata.v1.MsgBindOSLocatorRequest", sdk.MsgTypeURL(bindRequestMsg))
 
-	bz, _ := ModuleCdc.MarshalJSON(bindRequestMsg)
+	bz, _ := GetCdc(t).MarshalJSON(bindRequestMsg)
 	require.Equal(t, "{\"locator\":{\"owner\":\"cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck\",\"locator_uri\":\"http://foo.com\",\"encryption_key\":\"\"}}", string(bz))
 }
 
@@ -886,11 +760,10 @@ func TestModifyOSLocator(t *testing.T) {
 
 	err := modifyRequest.ValidateBasic()
 	require.NoError(t, err)
-	signers := modifyRequest.GetSigners()
-	require.Equal(t, "cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck", signers[0].String())
+
 	require.Equal(t, "/provenance.metadata.v1.MsgModifyOSLocatorRequest", sdk.MsgTypeURL(modifyRequest))
 
-	bz, _ := ModuleCdc.MarshalJSON(modifyRequest)
+	bz, _ := GetCdc(t).MarshalJSON(modifyRequest)
 	require.Equal(t, "{\"locator\":{\"owner\":\"cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck\",\"locator_uri\":\"http://foo.com\",\"encryption_key\":\"\"}}", string(bz))
 }
 
@@ -900,11 +773,9 @@ func TestDeleteOSLocator(t *testing.T) {
 	err := deleteRequest.ValidateBasic()
 	require.NoError(t, err)
 
-	signers := deleteRequest.GetSigners()
-	require.Equal(t, "cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck", signers[0].String())
 	require.Equal(t, "/provenance.metadata.v1.MsgDeleteOSLocatorRequest", sdk.MsgTypeURL(deleteRequest))
 
-	bz, _ := ModuleCdc.MarshalJSON(deleteRequest)
+	bz, _ := GetCdc(t).MarshalJSON(deleteRequest)
 	require.Equal(t, "{\"locator\":{\"owner\":\"cosmos1sh49f6ze3vn7cdl2amh2gnc70z5mten3y08xck\",\"locator_uri\":\"http://foo.com\",\"encryption_key\":\"\"}}", string(bz))
 }
 
@@ -1002,11 +873,11 @@ func TestMsgSetAccountDataRequest_ValidateBasic(t *testing.T) {
 }
 
 // TestPrintMessageTypeStrings just prints out all the MsgTypeURLs.
-// The output can be copy/pasted into the const area in msg.go
+// The output can be copy/pasted into the const area in msgs.go
 func TestPrintMessageTypeStrings(t *testing.T) {
 	var sb strings.Builder
 	sb.WriteString("const (\n")
-	for _, msg := range allRequestMsgs {
+	for _, msg := range AllRequestMsgs {
 		typeName := getTypeName(msg) // e.g. "*types.MsgWriteScopeRequest"
 		typeURL := sdk.MsgTypeURL(msg)
 		// Note: 41 comes from the length of the longest Msg name: MsgDeleteContractSpecFromScopeSpecRequest
@@ -1021,15 +892,15 @@ func TestPrintMessageTypeStrings(t *testing.T) {
 }
 
 func TestRegisterInterfaces(t *testing.T) {
-	// This test is mostly just a demonstration that the entries in allRequestMsgs can be
+	// This test is mostly just a demonstration that the entries in AllRequestMsgs can be
 	// defined using the (*MsgWriteScopeRequest)(nil) pattern instead of &MsgWriteScopeRequest{}.
-	// That's why this is in msg_test.go instead of codec_test.go.
+	// That's why this is in msgs_test.go instead of codec_test.go.
 
 	registry := cdctypes.NewInterfaceRegistry()
 	RegisterInterfaces(registry)
 	cdc := codec.NewProtoCodec(registry)
 
-	for _, msg := range allRequestMsgs {
+	for _, msg := range AllRequestMsgs {
 		msgT := fmt.Sprintf("%T", msg)
 		t.Run(msgT, func(t *testing.T) {
 			msgTypeURL := sdk.MsgTypeURL(msg)

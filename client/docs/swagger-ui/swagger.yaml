@@ -69847,43 +69847,50 @@ paths:
                   properties:
                     msg_type_url:
                       type: string
+                      description: >-
+                        msg_type_url is the type-url of the message with the
+                        added fee, e.g. "/cosmos.bank.v1beta1.MsgSend".
                     additional_fee:
-                      title: >-
-                        additional_fee can pay in any Coin( basically a Denom
-                        and Amount, Amount can be zero)
+                      description: >-
+                        additional_fee is the extra fee that is required for the
+                        given message type (can be in any denom).
                       type: object
                       properties:
                         denom:
                           type: string
                         amount:
                           type: string
-                      description: >-
-                        Coin defines a token with a denomination and an amount.
-
-
-                        NOTE: The amount field is an Int which implements the
-                        custom method
-
-                        signatures required by gogoproto.
                     recipient:
                       type: string
+                      description: >-
+                        recipient is an option address that will receive a
+                        portion of the additional fee.
+
+                        There can only be a recipient if the
+                        recipient_basis_points is not zero.
                     recipient_basis_points:
                       type: integer
                       format: int64
-                  title: >-
-                    MsgFee is the core of what gets stored on the blockchain
+                      description: >-
+                        recipient_basis_points is an optional portion of the
+                        additional fee to be sent to the recipient.
 
-                    it consists of four parts
+                        Must be between 0 and 10,000 (inclusive).
 
-                    1. the msg type url, i.e. /cosmos.bank.v1beta1.MsgSend
 
-                    2. minimum additional fees(can be of any denom)
+                        If there is a recipient, this must not be zero. If there
+                        is not a recipient, this must be zero.
 
-                    3. optional recipient of fee based on
-                    `recipient_basis_points`
 
-                    4. if recipient is declared they will recieve the basis
-                    points of the fee (0-10,000)
+                        The recipient will receive additional_fee *
+                        recipient_basis_points / 10,000.
+
+                        The fee collector will receive the rest, i.e.
+                        additional_fee * (10,000 - recipient_basis_points) /
+                        10,000.
+                  description: >-
+                    MsgFee is the core of what gets stored on the blockchain to
+                    define a msg-based fee.
               pagination:
                 description: pagination defines an optional pagination for the request.
                 type: object
@@ -116675,39 +116682,49 @@ definitions:
     properties:
       msg_type_url:
         type: string
+        description: >-
+          msg_type_url is the type-url of the message with the added fee, e.g.
+          "/cosmos.bank.v1beta1.MsgSend".
       additional_fee:
-        title: >-
-          additional_fee can pay in any Coin( basically a Denom and Amount,
-          Amount can be zero)
+        description: >-
+          additional_fee is the extra fee that is required for the given message
+          type (can be in any denom).
         type: object
         properties:
           denom:
             type: string
           amount:
             type: string
-        description: |-
-          Coin defines a token with a denomination and an amount.
-
-          NOTE: The amount field is an Int which implements the custom method
-          signatures required by gogoproto.
       recipient:
         type: string
+        description: >-
+          recipient is an option address that will receive a portion of the
+          additional fee.
+
+          There can only be a recipient if the recipient_basis_points is not
+          zero.
       recipient_basis_points:
         type: integer
         format: int64
-    title: >-
-      MsgFee is the core of what gets stored on the blockchain
+        description: >-
+          recipient_basis_points is an optional portion of the additional fee to
+          be sent to the recipient.
 
-      it consists of four parts
+          Must be between 0 and 10,000 (inclusive).
 
-      1. the msg type url, i.e. /cosmos.bank.v1beta1.MsgSend
 
-      2. minimum additional fees(can be of any denom)
+          If there is a recipient, this must not be zero. If there is not a
+          recipient, this must be zero.
 
-      3. optional recipient of fee based on `recipient_basis_points`
 
-      4. if recipient is declared they will recieve the basis points of the fee
-      (0-10,000)
+          The recipient will receive additional_fee * recipient_basis_points /
+          10,000.
+
+          The fee collector will receive the rest, i.e. additional_fee * (10,000
+          - recipient_basis_points) / 10,000.
+    description: >-
+      MsgFee is the core of what gets stored on the blockchain to define a
+      msg-based fee.
   provenance.msgfees.v1.Params:
     type: object
     properties:
@@ -116750,42 +116767,49 @@ definitions:
           properties:
             msg_type_url:
               type: string
+              description: >-
+                msg_type_url is the type-url of the message with the added fee,
+                e.g. "/cosmos.bank.v1beta1.MsgSend".
             additional_fee:
-              title: >-
-                additional_fee can pay in any Coin( basically a Denom and
-                Amount, Amount can be zero)
+              description: >-
+                additional_fee is the extra fee that is required for the given
+                message type (can be in any denom).
               type: object
               properties:
                 denom:
                   type: string
                 amount:
                   type: string
-              description: >-
-                Coin defines a token with a denomination and an amount.
-
-
-                NOTE: The amount field is an Int which implements the custom
-                method
-
-                signatures required by gogoproto.
             recipient:
               type: string
+              description: >-
+                recipient is an option address that will receive a portion of
+                the additional fee.
+
+                There can only be a recipient if the recipient_basis_points is
+                not zero.
             recipient_basis_points:
               type: integer
               format: int64
-          title: >-
-            MsgFee is the core of what gets stored on the blockchain
+              description: >-
+                recipient_basis_points is an optional portion of the additional
+                fee to be sent to the recipient.
 
-            it consists of four parts
+                Must be between 0 and 10,000 (inclusive).
 
-            1. the msg type url, i.e. /cosmos.bank.v1beta1.MsgSend
 
-            2. minimum additional fees(can be of any denom)
+                If there is a recipient, this must not be zero. If there is not
+                a recipient, this must be zero.
 
-            3. optional recipient of fee based on `recipient_basis_points`
 
-            4. if recipient is declared they will recieve the basis points of
-            the fee (0-10,000)
+                The recipient will receive additional_fee *
+                recipient_basis_points / 10,000.
+
+                The fee collector will receive the rest, i.e. additional_fee *
+                (10,000 - recipient_basis_points) / 10,000.
+          description: >-
+            MsgFee is the core of what gets stored on the blockchain to define a
+            msg-based fee.
       pagination:
         description: pagination defines an optional pagination for the request.
         type: object
