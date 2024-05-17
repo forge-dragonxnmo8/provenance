@@ -106856,6 +106856,11 @@ definitions:
   provenance.marker.v1.MsgCancelResponse:
     type: object
     title: MsgCancelResponse defines the Msg/Cancel response type
+  provenance.marker.v1.MsgChangeStatusProposalResponse:
+    type: object
+    title: >-
+      MsgChangeStatusProposalResponse defines the Msg/ChangeStatusProposal
+      response type
   provenance.marker.v1.MsgDeleteAccessResponse:
     type: object
     title: MsgDeleteAccessResponse defines the Msg/DeleteAccess response type
@@ -106876,12 +106881,32 @@ definitions:
   provenance.marker.v1.MsgMintResponse:
     type: object
     title: MsgMintResponse defines the Msg/Mint response type
+  provenance.marker.v1.MsgRemoveAdministratorProposalResponse:
+    type: object
+    title: >-
+      MsgRemoveAdministratorProposalResponse defines the
+      Msg/RemoveAdministratorProposal response type
   provenance.marker.v1.MsgSetAccountDataResponse:
     type: object
     title: MsgSetAccountDataResponse defines the Msg/SetAccountData response type
+  provenance.marker.v1.MsgSetAdministratorProposalResponse:
+    type: object
+    title: >-
+      MsgSetAdministratorProposalResponse defines the
+      Msg/SetAdministratorProposal response type
+  provenance.marker.v1.MsgSetDenomMetadataProposalResponse:
+    type: object
+    title: >-
+      MsgSetDenomMetadataProposalResponse defines the
+      Msg/SetDenomMetadataProposal response type
   provenance.marker.v1.MsgSetDenomMetadataResponse:
     type: object
     title: MsgSetDenomMetadataResponse defines the Msg/SetDenomMetadata response type
+  provenance.marker.v1.MsgSupplyDecreaseProposalResponse:
+    type: object
+    title: >-
+      MsgSupplyIncreaseProposalResponse defines the Msg/SupplyDecreaseProposal
+      response type
   provenance.marker.v1.MsgSupplyIncreaseProposalResponse:
     type: object
     title: >-
@@ -106905,6 +106930,11 @@ definitions:
     title: >-
       MsgUpdateSendDenyListResponse defines the Msg/UpdateSendDenyList response
       type
+  provenance.marker.v1.MsgWithdrawEscrowProposalResponse:
+    type: object
+    title: >-
+      MsgWithdrawEscrowProposalResponse defines the Msg/WithdrawEscrowProposal
+      response type
   provenance.marker.v1.MsgWithdrawResponse:
     type: object
     title: MsgWithdrawResponse defines the Msg/Withdraw response type
