@@ -100875,6 +100875,11 @@ definitions:
   provenance.attribute.v1.MsgUpdateAttributeResponse:
     type: object
     description: MsgUpdateAttributeResponse defines the Msg/UpdateAttribute response type.
+  provenance.attribute.v1.MsgUpdateParamsResponse:
+    type: object
+    description: >-
+      MsgUpdateParamsResponse is a response message for the UpdateParams
+      endpoint.
   provenance.exchange.v1.AccessGrant:
     type: object
     properties:
