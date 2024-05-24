@@ -106932,6 +106932,11 @@ definitions:
     title: >-
       MsgUpdateForcedTransferResponse defines the Msg/UpdateForcedTransfer
       response type
+  provenance.marker.v1.MsgUpdateParamsResponse:
+    type: object
+    description: >-
+      MsgUpdateParamsResponse is a response message for the UpdateParams
+      endpoint.
   provenance.marker.v1.MsgUpdateRequiredAttributesResponse:
     type: object
     title: >-
