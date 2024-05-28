@@ -117041,6 +117041,11 @@ definitions:
   provenance.name.v1.MsgModifyNameResponse:
     type: object
     description: MsgModifyNameResponse defines the Msg/ModifyName response type.
+  provenance.name.v1.MsgUpdateParamsResponse:
+    type: object
+    description: >-
+      MsgUpdateParamsResponse is a response message for the UpdateParams
+      endpoint.
   provenance.name.v1.NameRecord:
     type: object
     properties:
