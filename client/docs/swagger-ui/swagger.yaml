@@ -105863,6 +105863,19 @@ definitions:
       ibc_ack:
         type: string
     title: MsgEmitIBCAckResponse is the IBC Acknowledgement response
+  provenance.ibchooks.v1.MsgUpdateParamsResponse:
+    type: object
+    description: >-
+      MsgUpdateParamsResponse is a response message for the UpdateParams
+      endpoint.
+  provenance.ibchooks.v1.Params:
+    type: object
+    properties:
+      allowed_async_ack_contracts:
+        type: array
+        items:
+          type: string
+    title: Params defines the allowed async ack contracts
   provenance.ibcratelimit.v1.Params:
     type: object
     properties:
