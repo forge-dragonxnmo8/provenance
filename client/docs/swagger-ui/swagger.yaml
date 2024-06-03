@@ -105681,6 +105681,8 @@ definitions:
     description: >-
       MsgGovUpdateParamsResponse is a response message for the GovUpdateParams
       endpoint.
+
+      Deprecated: Use MsgUpdateParamsResponse instead.
   provenance.exchange.v1.MsgMarketCommitmentSettleResponse:
     type: object
     description: >-
@@ -105758,6 +105760,11 @@ definitions:
     type: object
     description: >-
       MsgRejectPaymentsResponse is a response message for the RejectPayments
+      endpoint.
+  provenance.exchange.v1.MsgUpdateParamsResponse:
+    type: object
+    description: >-
+      MsgUpdateParamsResponse is a response message for the GovUpdateParams
       endpoint.
   provenance.hold.v1.AccountHold:
     type: object
