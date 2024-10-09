@@ -14076,11 +14076,26 @@ paths:
                     value_owner_address:
                       type: string
                       description: >-
-                        An address that controls the value associated with this
-                        scope.  Standard blockchain accounts and marker accounts
+                        The address that controls the value associated with this
+                        scope.
 
-                        are supported for this value.  This attribute may only
-                        be changed by the entity indicated once it is set.
+
+                        The value owner is actually tracked by the bank module
+                        using a coin with the denom "nft/<scope_id>".
+
+                        The value owner can be changed using WriteScope or
+                        anything that transfers funds, e.g. MsgSend.
+
+
+                        During WriteScope:
+                         - If this field is empty, it indicates that there should not be a change to the value owner.
+                           I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                         - If this field has a value, the existing value owner will be looked up, and
+                           - If there's already an existing value owner, they must be a signer,
+                             and the coin will be transferred to the new value owner.
+                           - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                             If the scope already exists, the owners must be signers (just like changing other fields).
+                             If it's a new scope, there's no special signer limitations related to the value owner.
                     require_party_rollup:
                       type: boolean
                       description: >-
@@ -17149,12 +17164,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -17996,12 +18025,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -18849,12 +18892,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -20859,12 +20916,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -21697,12 +21768,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -22569,12 +22654,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -23430,12 +23529,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -24302,12 +24415,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -25163,12 +25290,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -26020,12 +26161,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -26892,12 +27047,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -27705,13 +27874,26 @@ paths:
                         value_owner_address:
                           type: string
                           description: >-
-                            An address that controls the value associated with
-                            this scope.  Standard blockchain accounts and marker
-                            accounts
+                            The address that controls the value associated with
+                            this scope.
 
-                            are supported for this value.  This attribute may
-                            only be changed by the entity indicated once it is
-                            set.
+
+                            The value owner is actually tracked by the bank
+                            module using a coin with the denom "nft/<scope_id>".
+
+                            The value owner can be changed using WriteScope or
+                            anything that transfers funds, e.g. MsgSend.
+
+
+                            During WriteScope:
+                             - If this field is empty, it indicates that there should not be a change to the value owner.
+                               I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                             - If this field has a value, the existing value owner will be looked up, and
+                               - If there's already an existing value owner, they must be a signer,
+                                 and the coin will be transferred to the new value owner.
+                               - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                                 If the scope already exists, the owners must be signers (just like changing other fields).
+                                 If it's a new scope, there's no special signer limitations related to the value owner.
                         require_party_rollup:
                           type: boolean
                           description: >-
@@ -29002,12 +29184,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -29855,12 +30051,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -30716,12 +30926,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -31573,12 +31797,26 @@ paths:
                       value_owner_address:
                         type: string
                         description: >-
-                          An address that controls the value associated with
-                          this scope.  Standard blockchain accounts and marker
-                          accounts
+                          The address that controls the value associated with
+                          this scope.
 
-                          are supported for this value.  This attribute may only
-                          be changed by the entity indicated once it is set.
+
+                          The value owner is actually tracked by the bank module
+                          using a coin with the denom "nft/<scope_id>".
+
+                          The value owner can be changed using WriteScope or
+                          anything that transfers funds, e.g. MsgSend.
+
+
+                          During WriteScope:
+                           - If this field is empty, it indicates that there should not be a change to the value owner.
+                             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                           - If this field has a value, the existing value owner will be looked up, and
+                             - If there's already an existing value owner, they must be a signer,
+                               and the coin will be transferred to the new value owner.
+                             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                               If the scope already exists, the owners must be signers (just like changing other fields).
+                               If it's a new scope, there's no special signer limitations related to the value owner.
                       require_party_rollup:
                         type: boolean
                         description: >-
@@ -79770,11 +80008,25 @@ definitions:
             value_owner_address:
               type: string
               description: >-
-                An address that controls the value associated with this scope. 
-                Standard blockchain accounts and marker accounts
+                The address that controls the value associated with this scope.
 
-                are supported for this value.  This attribute may only be
-                changed by the entity indicated once it is set.
+
+                The value owner is actually tracked by the bank module using a
+                coin with the denom "nft/<scope_id>".
+
+                The value owner can be changed using WriteScope or anything that
+                transfers funds, e.g. MsgSend.
+
+
+                During WriteScope:
+                 - If this field is empty, it indicates that there should not be a change to the value owner.
+                   I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                 - If this field has a value, the existing value owner will be looked up, and
+                   - If there's already an existing value owner, they must be a signer,
+                     and the coin will be transferred to the new value owner.
+                   - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                     If the scope already exists, the owners must be signers (just like changing other fields).
+                     If it's a new scope, there's no special signer limitations related to the value owner.
             require_party_rollup:
               type: boolean
               description: >-
@@ -83406,11 +83658,26 @@ definitions:
               value_owner_address:
                 type: string
                 description: >-
-                  An address that controls the value associated with this
-                  scope.  Standard blockchain accounts and marker accounts
+                  The address that controls the value associated with this
+                  scope.
 
-                  are supported for this value.  This attribute may only be
-                  changed by the entity indicated once it is set.
+
+                  The value owner is actually tracked by the bank module using a
+                  coin with the denom "nft/<scope_id>".
+
+                  The value owner can be changed using WriteScope or anything
+                  that transfers funds, e.g. MsgSend.
+
+
+                  During WriteScope:
+                   - If this field is empty, it indicates that there should not be a change to the value owner.
+                     I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                   - If this field has a value, the existing value owner will be looked up, and
+                     - If there's already an existing value owner, they must be a signer,
+                       and the coin will be transferred to the new value owner.
+                     - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                       If the scope already exists, the owners must be signers (just like changing other fields).
+                       If it's a new scope, there's no special signer limitations related to the value owner.
               require_party_rollup:
                 type: boolean
                 description: >-
@@ -84087,11 +84354,25 @@ definitions:
       value_owner_address:
         type: string
         description: >-
-          An address that controls the value associated with this scope. 
-          Standard blockchain accounts and marker accounts
+          The address that controls the value associated with this scope.
 
-          are supported for this value.  This attribute may only be changed by
-          the entity indicated once it is set.
+
+          The value owner is actually tracked by the bank module using a coin
+          with the denom "nft/<scope_id>".
+
+          The value owner can be changed using WriteScope or anything that
+          transfers funds, e.g. MsgSend.
+
+
+          During WriteScope:
+           - If this field is empty, it indicates that there should not be a change to the value owner.
+             I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+           - If this field has a value, the existing value owner will be looked up, and
+             - If there's already an existing value owner, they must be a signer,
+               and the coin will be transferred to the new value owner.
+             - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+               If the scope already exists, the owners must be signers (just like changing other fields).
+               If it's a new scope, there's no special signer limitations related to the value owner.
       require_party_rollup:
         type: boolean
         description: >-
@@ -84250,11 +84531,26 @@ definitions:
               value_owner_address:
                 type: string
                 description: >-
-                  An address that controls the value associated with this
-                  scope.  Standard blockchain accounts and marker accounts
+                  The address that controls the value associated with this
+                  scope.
 
-                  are supported for this value.  This attribute may only be
-                  changed by the entity indicated once it is set.
+
+                  The value owner is actually tracked by the bank module using a
+                  coin with the denom "nft/<scope_id>".
+
+                  The value owner can be changed using WriteScope or anything
+                  that transfers funds, e.g. MsgSend.
+
+
+                  During WriteScope:
+                   - If this field is empty, it indicates that there should not be a change to the value owner.
+                     I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                   - If this field has a value, the existing value owner will be looked up, and
+                     - If there's already an existing value owner, they must be a signer,
+                       and the coin will be transferred to the new value owner.
+                     - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                       If the scope already exists, the owners must be signers (just like changing other fields).
+                       If it's a new scope, there's no special signer limitations related to the value owner.
               require_party_rollup:
                 type: boolean
                 description: >-
@@ -85913,11 +86209,25 @@ definitions:
           value_owner_address:
             type: string
             description: >-
-              An address that controls the value associated with this scope. 
-              Standard blockchain accounts and marker accounts
+              The address that controls the value associated with this scope.
 
-              are supported for this value.  This attribute may only be changed
-              by the entity indicated once it is set.
+
+              The value owner is actually tracked by the bank module using a
+              coin with the denom "nft/<scope_id>".
+
+              The value owner can be changed using WriteScope or anything that
+              transfers funds, e.g. MsgSend.
+
+
+              During WriteScope:
+               - If this field is empty, it indicates that there should not be a change to the value owner.
+                 I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+               - If this field has a value, the existing value owner will be looked up, and
+                 - If there's already an existing value owner, they must be a signer,
+                   and the coin will be transferred to the new value owner.
+                 - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                   If the scope already exists, the owners must be signers (just like changing other fields).
+                   If it's a new scope, there's no special signer limitations related to the value owner.
           require_party_rollup:
             type: boolean
             description: >-
@@ -86130,11 +86440,26 @@ definitions:
                 value_owner_address:
                   type: string
                   description: >-
-                    An address that controls the value associated with this
-                    scope.  Standard blockchain accounts and marker accounts
+                    The address that controls the value associated with this
+                    scope.
 
-                    are supported for this value.  This attribute may only be
-                    changed by the entity indicated once it is set.
+
+                    The value owner is actually tracked by the bank module using
+                    a coin with the denom "nft/<scope_id>".
+
+                    The value owner can be changed using WriteScope or anything
+                    that transfers funds, e.g. MsgSend.
+
+
+                    During WriteScope:
+                     - If this field is empty, it indicates that there should not be a change to the value owner.
+                       I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                     - If this field has a value, the existing value owner will be looked up, and
+                       - If there's already an existing value owner, they must be a signer,
+                         and the coin will be transferred to the new value owner.
+                       - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                         If the scope already exists, the owners must be signers (just like changing other fields).
+                         If it's a new scope, there's no special signer limitations related to the value owner.
                 require_party_rollup:
                   type: boolean
                   description: >-
@@ -87166,11 +87491,26 @@ definitions:
               value_owner_address:
                 type: string
                 description: >-
-                  An address that controls the value associated with this
-                  scope.  Standard blockchain accounts and marker accounts
+                  The address that controls the value associated with this
+                  scope.
 
-                  are supported for this value.  This attribute may only be
-                  changed by the entity indicated once it is set.
+
+                  The value owner is actually tracked by the bank module using a
+                  coin with the denom "nft/<scope_id>".
+
+                  The value owner can be changed using WriteScope or anything
+                  that transfers funds, e.g. MsgSend.
+
+
+                  During WriteScope:
+                   - If this field is empty, it indicates that there should not be a change to the value owner.
+                     I.e. Once a scope has a value owner, it will always have one (until it's deleted).
+                   - If this field has a value, the existing value owner will be looked up, and
+                     - If there's already an existing value owner, they must be a signer,
+                       and the coin will be transferred to the new value owner.
+                     - If there isn't yet a value owner, the coin will be minted and sent to the new value owner.
+                       If the scope already exists, the owners must be signers (just like changing other fields).
+                       If it's a new scope, there's no special signer limitations related to the value owner.
               require_party_rollup:
                 type: boolean
                 description: >-
