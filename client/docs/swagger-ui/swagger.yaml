@@ -1020,6 +1020,9 @@ paths:
       summary: >-
         GetAccountCommitments gets all the funds in an account that are
         committed to any market.
+
+        Optionally, you can filter the results by a specific asset denomination
+        using the `denom` query parameter.
       operationId: GetAccountCommitments
       responses:
         '200':
@@ -1253,6 +1256,13 @@ paths:
             commitments.
           in: path
           required: true
+          type: string
+        - name: denom
+          description: >-
+            denom is an optional denom that, if provided, limits the results to
+            just that denom.
+          in: query
+          required: false
           type: string
       tags:
         - Exchange
