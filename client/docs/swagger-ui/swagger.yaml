@@ -77481,6 +77481,11 @@ definitions:
     description: >-
       MsgMarketSettleResponse is a response message for the MarketSettle
       endpoint.
+  provenance.exchange.v1.MsgMarketTransferCommitmentResponse:
+    type: object
+    description: >-
+      MsgMarketTransferCommitmentResponse is a response message for the
+      MarketTransferCommitment endpoint.
   provenance.exchange.v1.MsgMarketUpdateAcceptingCommitmentsResponse:
     type: object
     description: >-
