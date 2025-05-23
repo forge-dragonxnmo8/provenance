@@ -1021,8 +1021,8 @@ paths:
         GetAccountCommitments gets all the funds in an account that are
         committed to any market.
 
-        Optionally, you can filter the results by a specific asset denomination
-        using the `denom` query parameter.
+        Optionally, you can filter the results for a specific denomination using
+        the `denom` query parameter.
       operationId: GetAccountCommitments
       responses:
         '200':
@@ -78784,6 +78784,11 @@ definitions:
     title: >-
       MsgRemoveAdministratorProposalResponse defines the
       Msg/RemoveAdministratorProposal response type
+  provenance.marker.v1.MsgRevokeGrantAllowanceResponse:
+    type: object
+    description: >-
+      MsgRevokeGrantResponse is a response message for the
+      RevokeFeeGrantAllowance endpoint.
   provenance.marker.v1.MsgSetAccountDataResponse:
     type: object
     title: MsgSetAccountDataResponse defines the Msg/SetAccountData response type
