@@ -77635,6 +77635,11 @@ definitions:
             signatures required by gogoproto.
         description: amount is the total on hold for the requested address.
     description: GetHoldsResponse is the response type for the Query/GetHolds query.
+  provenance.hold.v1.MsgUnlockVestingAccountsResponse:
+    type: object
+    title: >-
+      MsgUnlockVestingAccountsResponse defines the response for unlocking
+      vesting accounts
   provenance.ibchooks.v1.MsgEmitIBCAckResponse:
     type: object
     properties:
