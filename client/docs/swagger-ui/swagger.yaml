@@ -220,6 +220,13 @@ paths:
                       type: string
                       format: date-time
                       description: Time that an attribute will expire.
+                    concrete_type:
+                      type: string
+                      description: >-
+                        concrete_type defines the specific type of data for
+                        PROTO or JSON attribute.
+
+                        Optional. Max 200 characters.
                   title: >-
                     Attribute holds a typed key/value structure for data
                     associated with an account
@@ -386,6 +393,13 @@ paths:
                       type: string
                       format: date-time
                       description: Time that an attribute will expire.
+                    concrete_type:
+                      type: string
+                      description: >-
+                        concrete_type defines the specific type of data for
+                        PROTO or JSON attribute.
+
+                        Optional. Max 200 characters.
                   title: >-
                     Attribute holds a typed key/value structure for data
                     associated with an account
@@ -552,6 +566,13 @@ paths:
                       type: string
                       format: date-time
                       description: Time that an attribute will expire.
+                    concrete_type:
+                      type: string
+                      description: >-
+                        concrete_type defines the specific type of data for
+                        PROTO or JSON attribute.
+
+                        Optional. Max 200 characters.
                   title: >-
                     Attribute holds a typed key/value structure for data
                     associated with an account
@@ -72576,6 +72597,13 @@ definitions:
         type: string
         format: date-time
         description: Time that an attribute will expire.
+      concrete_type:
+        type: string
+        description: >-
+          concrete_type defines the specific type of data for PROTO or JSON
+          attribute.
+
+          Optional. Max 200 characters.
     title: >-
       Attribute holds a typed key/value structure for data associated with an
       account
@@ -72695,6 +72723,13 @@ definitions:
               type: string
               format: date-time
               description: Time that an attribute will expire.
+            concrete_type:
+              type: string
+              description: >-
+                concrete_type defines the specific type of data for PROTO or
+                JSON attribute.
+
+                Optional. Max 200 characters.
           title: >-
             Attribute holds a typed key/value structure for data associated with
             an account
@@ -72765,6 +72800,13 @@ definitions:
               type: string
               format: date-time
               description: Time that an attribute will expire.
+            concrete_type:
+              type: string
+              description: >-
+                concrete_type defines the specific type of data for PROTO or
+                JSON attribute.
+
+                Optional. Max 200 characters.
           title: >-
             Attribute holds a typed key/value structure for data associated with
             an account
@@ -72847,6 +72889,13 @@ definitions:
               type: string
               format: date-time
               description: Time that an attribute will expire.
+            concrete_type:
+              type: string
+              description: >-
+                concrete_type defines the specific type of data for PROTO or
+                JSON attribute.
+
+                Optional. Max 200 characters.
           title: >-
             Attribute holds a typed key/value structure for data associated with
             an account
