@@ -10931,6 +10931,441 @@ paths:
           format: int64
       tags:
         - Exchange
+  /provenance/flatfees/v1/msgfee:
+    get:
+      summary: >-
+        MsgFee will return information about what it will cost to execute a
+        given msg type.
+
+        If the provided msg type does not have a specific fee defined, the
+        default is returned.
+      operationId: MsgFee
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              msg_fee:
+                description: msg_fee is the requested entry.
+                type: object
+                properties:
+                  msg_type_url:
+                    type: string
+                    description: >-
+                      msg_type_url is the type-url of the message, e.g.
+                      "/cosmos.bank.v1beta1.MsgSend".
+                  cost:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        denom:
+                          type: string
+                        amount:
+                          type: string
+                      description: >-
+                        Coin defines a token with a denomination and an amount.
+
+
+                        NOTE: The amount field is an Int which implements the
+                        custom method
+
+                        signatures required by gogoproto.
+                    description: >-
+                      cost is the Tx fee required for this msg_type_url.
+
+                      It should have the same denomination as the default cost
+                      and as the conversion factor's
+
+                      definition_amount, e.g. musdc. Any other denomination will
+                      be charged as defined.
+            description: QueryMsgFeeResponse is the response type for the MsgFee query.
+        default:
+          description: An unexpected error response.
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    '@type':
+                      type: string
+                  additionalProperties: {}
+      parameters:
+        - name: msg_type_url
+          description: >-
+            msg_type_url is the is the type-url of the message, e.g.
+            "/cosmos.bank.v1beta1.MsgSend".
+          in: query
+          required: false
+          type: string
+        - name: do_not_convert
+          description: >-
+            do_not_convert, if true, will return the fees as defined (instead of
+            as converted).
+          in: query
+          required: false
+          type: boolean
+      tags:
+        - Fees
+  /provenance/flatfees/v1/msgfee/all:
+    get:
+      summary: AllMsgFees returns info on all msg types that have a customized msg fee.
+      operationId: AllMsgFees
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              msg_fees:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    msg_type_url:
+                      type: string
+                      description: >-
+                        msg_type_url is the type-url of the message, e.g.
+                        "/cosmos.bank.v1beta1.MsgSend".
+                    cost:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                        description: >-
+                          Coin defines a token with a denomination and an
+                          amount.
+
+
+                          NOTE: The amount field is an Int which implements the
+                          custom method
+
+                          signatures required by gogoproto.
+                      description: >-
+                        cost is the Tx fee required for this msg_type_url.
+
+                        It should have the same denomination as the default cost
+                        and as the conversion factor's
+
+                        definition_amount, e.g. musdc. Any other denomination
+                        will be charged as defined.
+                  description: MsgFee defines the cost to use a specific message type.
+                description: msg_fees contains the requested information.
+              default_cost:
+                description: >-
+                  default_cost is the amount a msg costs when there is no
+                  specific msg-fee defined for it.
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+              pagination:
+                description: pagination defines the pagination parameters of the response.
+                type: object
+                properties:
+                  next_key:
+                    type: string
+                    format: byte
+                    description: |-
+                      next_key is the key to be passed to PageRequest.key to
+                      query the next page most efficiently. It will be empty if
+                      there are no more results.
+                  total:
+                    type: string
+                    format: uint64
+                    title: >-
+                      total is total number of results available if
+                      PageRequest.count_total
+
+                      was set, its value is undefined otherwise
+            description: >-
+              QueryAllMsgFeesResponse is the response type for the AllMsgFees
+              query.
+        default:
+          description: An unexpected error response.
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    '@type':
+                      type: string
+                  additionalProperties: {}
+      parameters:
+        - name: do_not_convert
+          description: >-
+            do_not_convert, if true, will return the fees as defined (instead of
+            as converted).
+          in: query
+          required: false
+          type: boolean
+        - name: pagination.key
+          description: |-
+            key is a value returned in PageResponse.next_key to begin
+            querying the next page most efficiently. Only one of offset or key
+            should be set.
+          in: query
+          required: false
+          type: string
+          format: byte
+        - name: pagination.offset
+          description: >-
+            offset is a numeric offset that can be used when key is unavailable.
+
+            It is less efficient than using key. Only one of offset or key
+            should
+
+            be set.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.limit
+          description: >-
+            limit is the total number of results to be returned in the result
+            page.
+
+            If left empty it will default to a value to be set by each app.
+          in: query
+          required: false
+          type: string
+          format: uint64
+        - name: pagination.count_total
+          description: >-
+            count_total is set to true  to indicate that the result set should
+            include
+
+            a count of the total number of items available for pagination in
+            UIs.
+
+            count_total is only respected when offset is used. It is ignored
+            when key
+
+            is set.
+          in: query
+          required: false
+          type: boolean
+        - name: pagination.reverse
+          description: >-
+            reverse is set to true if results are to be returned in the
+            descending order.
+
+
+            Since: cosmos-sdk 0.43
+          in: query
+          required: false
+          type: boolean
+      tags:
+        - Fees
+  /provenance/flatfees/v1/params:
+    get:
+      summary: Params returns the parameters for the x/flatfees module.
+      operationId: FlatFeeParams
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              params:
+                description: params defines the parameters of the x/flatfees module.
+                type: object
+                properties:
+                  default_cost:
+                    description: >-
+                      default_cost is the amount a msg costs when there is no
+                      specific msg-fee defined for it.
+
+                      The denom used here should be the same as used to define
+                      the specific msg costs.
+
+                      The recommended denom is musd.
+                    type: object
+                    properties:
+                      denom:
+                        type: string
+                      amount:
+                        type: string
+                  conversion_factor:
+                    description: >-
+                      conversion_factor is the ratio used to convert the
+                      msg-fees from their defined amounts into the fee
+                      denomination.
+
+                      The definition_amount should have the same denom as the
+                      default cost.
+
+                      The denom of the converted amount should be the denom that
+                      fees are paid in, e.g. nhash.
+                    type: object
+                    properties:
+                      definition_amount:
+                        description: >-
+                          definition_amount is an amount (in the denomination
+                          used to define fees) that is equal to the
+                          converted_amount.
+
+                          This cannot have an amount of zero.
+
+                          If this has the same denomination as the
+                          converted_amount, then the amounts must also be equal.
+
+                          The denom of this field should be the same as the
+                          default cost, e.g. musd.
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+                      converted_amount:
+                        description: >-
+                          converted_amount is an amount in the fee denomination
+                          equal to the definition_amount.
+
+                          If this is zero, all msgs will be free.
+
+                          If this has the same denomination as the
+                          definition_amount, then the amounts must also be
+                          equal.
+
+                          The denom of this field should be the fee denom, e.g.
+                          nhash.
+                        type: object
+                        properties:
+                          denom:
+                            type: string
+                          amount:
+                            type: string
+            description: QueryParamsResponse is the response type for the Params query.
+        default:
+          description: An unexpected error response.
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    '@type':
+                      type: string
+                  additionalProperties: {}
+      tags:
+        - Fees
+  /provenance/tx/v1/calculate_flat_fee:
+    post:
+      summary: >-
+        CalculateTxFees simulates executing a transaction for estimating gas
+        usage and fees.
+      operationId: CalculateTxFees
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              total_fees:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    denom:
+                      type: string
+                    amount:
+                      type: string
+                  description: >-
+                    Coin defines a token with a denomination and an amount.
+
+
+                    NOTE: The amount field is an Int which implements the custom
+                    method
+
+                    signatures required by gogoproto.
+                description: total_fees is the amount of fees needed for the Tx.
+              estimated_gas:
+                type: string
+                format: uint64
+                description: estimated_gas is the amount of gas needed for the Tx.
+            description: >-
+              QueryCalculateTxFeesResponse is the response type for the
+              CalculateTxFees query.
+        default:
+          description: An unexpected error response.
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    '@type':
+                      type: string
+                  additionalProperties: {}
+      parameters:
+        - name: body
+          description: >-
+            QueryCalculateTxFeesRequest is the request type for the
+            CalculateTxFees query.
+          in: body
+          required: true
+          schema:
+            type: object
+            properties:
+              tx_bytes:
+                type: string
+                format: byte
+                description: tx_bytes is the transaction to simulate.
+              gas_adjustment:
+                type: number
+                format: float
+                description: >-
+                  gas_adjustment is a multiplier applied to the gas used while
+                  simulating the tx.
+
+                  This only affects the estimated gas (since the fee is flat).
+
+                  The default is 1.0. Valid range is 0.0 (exclusive) to 10.0
+                  (inclusive).
+            description: >-
+              QueryCalculateTxFeesRequest is the request type for the
+              CalculateTxFees query.
+      tags:
+        - Fees
   /provenance/hold/v1/funds:
     get:
       summary: >-
@@ -11134,6 +11569,48 @@ paths:
           type: string
       tags:
         - Hold
+  /provenance/ibchooks/v1/params:
+    get:
+      summary: Params queries params of the ihchooks module.
+      operationId: IBCHooksParams
+      responses:
+        '200':
+          description: A successful response.
+          schema:
+            type: object
+            properties:
+              params:
+                description: params defines the parameters of the module.
+                type: object
+                properties:
+                  allowed_async_ack_contracts:
+                    type: array
+                    items:
+                      type: string
+                title: Params defines the allowed async ack contracts
+            description: >-
+              QueryParamsResponse is the response type for the Query/Params RPC
+              method.
+        default:
+          description: An unexpected error response.
+          schema:
+            type: object
+            properties:
+              code:
+                type: integer
+                format: int32
+              message:
+                type: string
+              details:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    '@type':
+                      type: string
+                  additionalProperties: {}
+      tags:
+        - IBC Hooks
   /provenance/ibcratelimit/v1/params:
     get:
       summary: >-
@@ -33185,235 +33662,17 @@ paths:
           type: boolean
       tags:
         - Metadata
-  /provenance/msgfees/v1/all:
-    get:
-      summary: Query all Msgs which have fees associated with them.
-      operationId: QueryAllMsgFees
-      responses:
-        '200':
-          description: A successful response.
-          schema:
-            type: object
-            properties:
-              msg_fees:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    msg_type_url:
-                      type: string
-                      description: >-
-                        msg_type_url is the type-url of the message with the
-                        added fee, e.g. "/cosmos.bank.v1beta1.MsgSend".
-                    additional_fee:
-                      description: >-
-                        additional_fee is the extra fee that is required for the
-                        given message type (can be in any denom).
-                      type: object
-                      properties:
-                        denom:
-                          type: string
-                        amount:
-                          type: string
-                    recipient:
-                      type: string
-                      description: >-
-                        recipient is an option address that will receive a
-                        portion of the additional fee.
-
-                        There can only be a recipient if the
-                        recipient_basis_points is not zero.
-                    recipient_basis_points:
-                      type: integer
-                      format: int64
-                      description: >-
-                        recipient_basis_points is an optional portion of the
-                        additional fee to be sent to the recipient.
-
-                        Must be between 0 and 10,000 (inclusive).
-
-
-                        If there is a recipient, this must not be zero. If there
-                        is not a recipient, this must be zero.
-
-
-                        The recipient will receive additional_fee *
-                        recipient_basis_points / 10,000.
-
-                        The fee collector will receive the rest, i.e.
-                        additional_fee * (10,000 - recipient_basis_points) /
-                        10,000.
-                  description: >-
-                    MsgFee is the core of what gets stored on the blockchain to
-                    define a msg-based fee.
-              pagination:
-                description: pagination defines an optional pagination for the request.
-                type: object
-                properties:
-                  next_key:
-                    type: string
-                    format: byte
-                    description: |-
-                      next_key is the key to be passed to PageRequest.key to
-                      query the next page most efficiently. It will be empty if
-                      there are no more results.
-                  total:
-                    type: string
-                    format: uint64
-                    title: >-
-                      total is total number of results available if
-                      PageRequest.count_total
-
-                      was set, its value is undefined otherwise
-            title: response for querying all msg's with fees associated with them
-        default:
-          description: An unexpected error response.
-          schema:
-            type: object
-            properties:
-              code:
-                type: integer
-                format: int32
-              message:
-                type: string
-              details:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    '@type':
-                      type: string
-                  additionalProperties: {}
-      parameters:
-        - name: pagination.key
-          description: |-
-            key is a value returned in PageResponse.next_key to begin
-            querying the next page most efficiently. Only one of offset or key
-            should be set.
-          in: query
-          required: false
-          type: string
-          format: byte
-        - name: pagination.offset
-          description: >-
-            offset is a numeric offset that can be used when key is unavailable.
-
-            It is less efficient than using key. Only one of offset or key
-            should
-
-            be set.
-          in: query
-          required: false
-          type: string
-          format: uint64
-        - name: pagination.limit
-          description: >-
-            limit is the total number of results to be returned in the result
-            page.
-
-            If left empty it will default to a value to be set by each app.
-          in: query
-          required: false
-          type: string
-          format: uint64
-        - name: pagination.count_total
-          description: >-
-            count_total is set to true  to indicate that the result set should
-            include
-
-            a count of the total number of items available for pagination in
-            UIs.
-
-            count_total is only respected when offset is used. It is ignored
-            when key
-
-            is set.
-          in: query
-          required: false
-          type: boolean
-        - name: pagination.reverse
-          description: >-
-            reverse is set to true if results are to be returned in the
-            descending order.
-
-
-            Since: cosmos-sdk 0.43
-          in: query
-          required: false
-          type: boolean
-      tags:
-        - Fees
-  /provenance/msgfees/v1/params:
-    get:
-      summary: Params queries the parameters for x/msgfees
-      operationId: MsgFeeParams
-      responses:
-        '200':
-          description: A successful response.
-          schema:
-            type: object
-            properties:
-              params:
-                description: params defines the parameters of the module.
-                type: object
-                properties:
-                  floor_gas_price:
-                    description: >-
-                      floor_gas_price is the constant used to calculate fees
-                      when gas fees shares denom with msg fee.
-
-
-                      Conversions:
-                        - x nhash/usd-mil = 1,000,000/x usd/hash
-                        - y usd/hash = 1,000,000/y nhash/usd-mil
-
-                      Examples:
-                        - 40,000,000 nhash/usd-mil = 1,000,000/40,000,000 usd/hash = $0.025/hash,
-                        - $0.040/hash = 1,000,000/0.040 nhash/usd-mil = 25,000,000 nhash/usd-mil
-                    type: object
-                    properties:
-                      denom:
-                        type: string
-                      amount:
-                        type: string
-                  nhash_per_usd_mil:
-                    type: string
-                    format: uint64
-                    description: >-
-                      nhash_per_usd_mil is the total nhash per usd mil for
-                      converting usd to nhash.
-                  conversion_fee_denom:
-                    type: string
-                    description: conversion_fee_denom is the denom usd is converted to.
-            description: >-
-              QueryParamsResponse is the response type for the Query/Params RPC
-              method.
-        default:
-          description: An unexpected error response.
-          schema:
-            type: object
-            properties:
-              code:
-                type: integer
-                format: int32
-              message:
-                type: string
-              details:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    '@type':
-                      type: string
-                  additionalProperties: {}
-      tags:
-        - Fees
   /provenance/tx/v1/calculate_msg_based_fee:
     post:
       summary: >-
         CalculateTxFees simulates executing a transaction for estimating gas
         usage and additional fees.
-      operationId: CalculateTxFees
+
+        Deprecated: This query is deprecated. It is replaced by the
+        CalculateTxFees query in the x/flatfees module.
+
+        This query endpoint will be removed in a future release.
+      operationId: CalculateTxFeesDeprecated
       responses:
         '200':
           description: A successful response.
@@ -33440,6 +33699,8 @@ paths:
                 title: >-
                   additional_fees are the amount of coins to be for addition msg
                   fees
+
+                  Deprecated: This field will always be empty
               total_fees:
                 type: array
                 items:
@@ -33470,6 +33731,11 @@ paths:
             description: >-
               CalculateTxFeesResponse is the response type for the Query RPC
               method.
+
+              Deprecated: This query is deprecated. It is replaced by the
+              CalculateTxFees query in the x/flatfees module.
+
+              This query endpoint will be removed in a future release.
         default:
           description: An unexpected error response.
           schema:
@@ -33490,7 +33756,13 @@ paths:
                   additionalProperties: {}
       parameters:
         - name: body
-          description: CalculateTxFeesRequest is the request type for the Query RPC method.
+          description: >-
+            CalculateTxFeesRequest is the request type for the Query RPC method.
+
+            Deprecated: This query is deprecated. It is replaced by the
+            CalculateTxFees query in the x/flatfees module.
+
+            This query endpoint will be removed in a future release.
           in: body
           required: true
           schema:
@@ -33502,18 +33774,27 @@ paths:
                 description: tx_bytes is the transaction to simulate.
               default_base_denom:
                 type: string
-                description: |-
-                  default_base_denom is used to set the denom used for gas fees
-                  if not set it will default to nhash.
+                description: >-
+                  default_base_denom used to be the denom used for gas fees.
+
+                  Deprecated: This field is now ignored. The fees will be in the
+                  appropriate denomination(s) automatically.
               gas_adjustment:
                 type: number
                 format: float
-                title: >-
+                description: >-
                   gas_adjustment is the adjustment factor to be multiplied
-                  against the estimate returned by the tx simulation
+                  against the estimate gas returned by the tx simulation.
+
+                  This only affects the returned gas (since the fee is flat).
             description: >-
               CalculateTxFeesRequest is the request type for the Query RPC
               method.
+
+              Deprecated: This query is deprecated. It is replaced by the
+              CalculateTxFees query in the x/flatfees module.
+
+              This query endpoint will be removed in a future release.
       tags:
         - Fees
   /provenance/name/v1/lookup/{address}:
@@ -36072,48 +36353,6 @@ paths:
           format: uint64
       tags:
         - Trigger
-  /provenance/ibchooks/v1/params:
-    get:
-      summary: Params queries params of the ihchooks module.
-      operationId: IBCHooksParams
-      responses:
-        '200':
-          description: A successful response.
-          schema:
-            type: object
-            properties:
-              params:
-                description: params defines the parameters of the module.
-                type: object
-                properties:
-                  allowed_async_ack_contracts:
-                    type: array
-                    items:
-                      type: string
-                title: Params defines the allowed async ack contracts
-            description: >-
-              QueryParamsResponse is the response type for the Query/Params RPC
-              method.
-        default:
-          description: An unexpected error response.
-          schema:
-            type: object
-            properties:
-              code:
-                type: integer
-                format: int32
-              message:
-                type: string
-              details:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    '@type':
-                      type: string
-                  additionalProperties: {}
-      tags:
-        - IBC Hooks
   /cosmos/auth/v1beta1/account_info/{address}:
     get:
       summary: AccountInfo queries account info which is common to all account types.
@@ -77588,6 +77827,387 @@ definitions:
     description: >-
       MsgUpdateParamsResponse is a response message for the GovUpdateParams
       endpoint.
+  provenance.flatfees.v1.ConversionFactor:
+    type: object
+    properties:
+      definition_amount:
+        description: >-
+          definition_amount is an amount (in the denomination used to define
+          fees) that is equal to the converted_amount.
+
+          This cannot have an amount of zero.
+
+          If this has the same denomination as the converted_amount, then the
+          amounts must also be equal.
+
+          The denom of this field should be the same as the default cost, e.g.
+          musd.
+        type: object
+        properties:
+          denom:
+            type: string
+          amount:
+            type: string
+      converted_amount:
+        description: >-
+          converted_amount is an amount in the fee denomination equal to the
+          definition_amount.
+
+          If this is zero, all msgs will be free.
+
+          If this has the same denomination as the definition_amount, then the
+          amounts must also be equal.
+
+          The denom of this field should be the fee denom, e.g. nhash.
+        type: object
+        properties:
+          denom:
+            type: string
+          amount:
+            type: string
+    description: >-
+      ConversionFactor equates the values of two coins in different
+      denominations.
+
+      It is used to determine how much of the fee denomination is due.
+
+      actual cost = defined cost * converted_amount / definition_amount
+      (truncated to an integer).
+  provenance.flatfees.v1.MsgFee:
+    type: object
+    properties:
+      msg_type_url:
+        type: string
+        description: >-
+          msg_type_url is the type-url of the message, e.g.
+          "/cosmos.bank.v1beta1.MsgSend".
+      cost:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        description: >-
+          cost is the Tx fee required for this msg_type_url.
+
+          It should have the same denomination as the default cost and as the
+          conversion factor's
+
+          definition_amount, e.g. musdc. Any other denomination will be charged
+          as defined.
+    description: MsgFee defines the cost to use a specific message type.
+  provenance.flatfees.v1.Params:
+    type: object
+    properties:
+      default_cost:
+        description: >-
+          default_cost is the amount a msg costs when there is no specific
+          msg-fee defined for it.
+
+          The denom used here should be the same as used to define the specific
+          msg costs.
+
+          The recommended denom is musd.
+        type: object
+        properties:
+          denom:
+            type: string
+          amount:
+            type: string
+      conversion_factor:
+        description: >-
+          conversion_factor is the ratio used to convert the msg-fees from their
+          defined amounts into the fee denomination.
+
+          The definition_amount should have the same denom as the default cost.
+
+          The denom of the converted amount should be the denom that fees are
+          paid in, e.g. nhash.
+        type: object
+        properties:
+          definition_amount:
+            description: >-
+              definition_amount is an amount (in the denomination used to define
+              fees) that is equal to the converted_amount.
+
+              This cannot have an amount of zero.
+
+              If this has the same denomination as the converted_amount, then
+              the amounts must also be equal.
+
+              The denom of this field should be the same as the default cost,
+              e.g. musd.
+            type: object
+            properties:
+              denom:
+                type: string
+              amount:
+                type: string
+          converted_amount:
+            description: >-
+              converted_amount is an amount in the fee denomination equal to the
+              definition_amount.
+
+              If this is zero, all msgs will be free.
+
+              If this has the same denomination as the definition_amount, then
+              the amounts must also be equal.
+
+              The denom of this field should be the fee denom, e.g. nhash.
+            type: object
+            properties:
+              denom:
+                type: string
+              amount:
+                type: string
+    description: Params defines the set of params for the flatfees module.
+  provenance.flatfees.v1.QueryAllMsgFeesResponse:
+    type: object
+    properties:
+      msg_fees:
+        type: array
+        items:
+          type: object
+          properties:
+            msg_type_url:
+              type: string
+              description: >-
+                msg_type_url is the type-url of the message, e.g.
+                "/cosmos.bank.v1beta1.MsgSend".
+            cost:
+              type: array
+              items:
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+                description: >-
+                  Coin defines a token with a denomination and an amount.
+
+
+                  NOTE: The amount field is an Int which implements the custom
+                  method
+
+                  signatures required by gogoproto.
+              description: >-
+                cost is the Tx fee required for this msg_type_url.
+
+                It should have the same denomination as the default cost and as
+                the conversion factor's
+
+                definition_amount, e.g. musdc. Any other denomination will be
+                charged as defined.
+          description: MsgFee defines the cost to use a specific message type.
+        description: msg_fees contains the requested information.
+      default_cost:
+        description: >-
+          default_cost is the amount a msg costs when there is no specific
+          msg-fee defined for it.
+        type: object
+        properties:
+          denom:
+            type: string
+          amount:
+            type: string
+      pagination:
+        description: pagination defines the pagination parameters of the response.
+        type: object
+        properties:
+          next_key:
+            type: string
+            format: byte
+            description: |-
+              next_key is the key to be passed to PageRequest.key to
+              query the next page most efficiently. It will be empty if
+              there are no more results.
+          total:
+            type: string
+            format: uint64
+            title: >-
+              total is total number of results available if
+              PageRequest.count_total
+
+              was set, its value is undefined otherwise
+    description: QueryAllMsgFeesResponse is the response type for the AllMsgFees query.
+  provenance.flatfees.v1.QueryCalculateTxFeesRequest:
+    type: object
+    properties:
+      tx_bytes:
+        type: string
+        format: byte
+        description: tx_bytes is the transaction to simulate.
+      gas_adjustment:
+        type: number
+        format: float
+        description: >-
+          gas_adjustment is a multiplier applied to the gas used while
+          simulating the tx.
+
+          This only affects the estimated gas (since the fee is flat).
+
+          The default is 1.0. Valid range is 0.0 (exclusive) to 10.0
+          (inclusive).
+    description: >-
+      QueryCalculateTxFeesRequest is the request type for the CalculateTxFees
+      query.
+  provenance.flatfees.v1.QueryCalculateTxFeesResponse:
+    type: object
+    properties:
+      total_fees:
+        type: array
+        items:
+          type: object
+          properties:
+            denom:
+              type: string
+            amount:
+              type: string
+          description: |-
+            Coin defines a token with a denomination and an amount.
+
+            NOTE: The amount field is an Int which implements the custom method
+            signatures required by gogoproto.
+        description: total_fees is the amount of fees needed for the Tx.
+      estimated_gas:
+        type: string
+        format: uint64
+        description: estimated_gas is the amount of gas needed for the Tx.
+    description: >-
+      QueryCalculateTxFeesResponse is the response type for the CalculateTxFees
+      query.
+  provenance.flatfees.v1.QueryMsgFeeResponse:
+    type: object
+    properties:
+      msg_fee:
+        description: msg_fee is the requested entry.
+        type: object
+        properties:
+          msg_type_url:
+            type: string
+            description: >-
+              msg_type_url is the type-url of the message, e.g.
+              "/cosmos.bank.v1beta1.MsgSend".
+          cost:
+            type: array
+            items:
+              type: object
+              properties:
+                denom:
+                  type: string
+                amount:
+                  type: string
+              description: >-
+                Coin defines a token with a denomination and an amount.
+
+
+                NOTE: The amount field is an Int which implements the custom
+                method
+
+                signatures required by gogoproto.
+            description: >-
+              cost is the Tx fee required for this msg_type_url.
+
+              It should have the same denomination as the default cost and as
+              the conversion factor's
+
+              definition_amount, e.g. musdc. Any other denomination will be
+              charged as defined.
+    description: QueryMsgFeeResponse is the response type for the MsgFee query.
+  provenance.flatfees.v1.QueryParamsResponse:
+    type: object
+    properties:
+      params:
+        description: params defines the parameters of the x/flatfees module.
+        type: object
+        properties:
+          default_cost:
+            description: >-
+              default_cost is the amount a msg costs when there is no specific
+              msg-fee defined for it.
+
+              The denom used here should be the same as used to define the
+              specific msg costs.
+
+              The recommended denom is musd.
+            type: object
+            properties:
+              denom:
+                type: string
+              amount:
+                type: string
+          conversion_factor:
+            description: >-
+              conversion_factor is the ratio used to convert the msg-fees from
+              their defined amounts into the fee denomination.
+
+              The definition_amount should have the same denom as the default
+              cost.
+
+              The denom of the converted amount should be the denom that fees
+              are paid in, e.g. nhash.
+            type: object
+            properties:
+              definition_amount:
+                description: >-
+                  definition_amount is an amount (in the denomination used to
+                  define fees) that is equal to the converted_amount.
+
+                  This cannot have an amount of zero.
+
+                  If this has the same denomination as the converted_amount,
+                  then the amounts must also be equal.
+
+                  The denom of this field should be the same as the default
+                  cost, e.g. musd.
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+              converted_amount:
+                description: >-
+                  converted_amount is an amount in the fee denomination equal to
+                  the definition_amount.
+
+                  If this is zero, all msgs will be free.
+
+                  If this has the same denomination as the definition_amount,
+                  then the amounts must also be equal.
+
+                  The denom of this field should be the fee denom, e.g. nhash.
+                type: object
+                properties:
+                  denom:
+                    type: string
+                  amount:
+                    type: string
+    description: QueryParamsResponse is the response type for the Params query.
+  provenance.flatfees.v1.MsgUpdateConversionFactorResponse:
+    type: object
+    description: >-
+      MsgUpdateConversionFactorResponse is the response for the
+      UpdateConversionFactor governance endpoint.
+  provenance.flatfees.v1.MsgUpdateMsgFeesResponse:
+    type: object
+    description: >-
+      MsgUpdateMsgFeesResponse is the response for the UpdateMsgFees governance
+      endpoint.
+  provenance.flatfees.v1.MsgUpdateParamsResponse:
+    type: object
+    description: >-
+      MsgUpdateParamsResponse is the response for the UpdateParams governance
+      endpoint.
   provenance.hold.v1.AccountHold:
     type: object
     properties:
@@ -77689,6 +78309,27 @@ definitions:
     title: >-
       MsgUnlockVestingAccountsResponse defines the response for unlocking
       vesting accounts
+  provenance.ibchooks.v1.Params:
+    type: object
+    properties:
+      allowed_async_ack_contracts:
+        type: array
+        items:
+          type: string
+    title: Params defines the allowed async ack contracts
+  provenance.ibchooks.v1.QueryParamsResponse:
+    type: object
+    properties:
+      params:
+        description: params defines the parameters of the module.
+        type: object
+        properties:
+          allowed_async_ack_contracts:
+            type: array
+            items:
+              type: string
+        title: Params defines the allowed async ack contracts
+    description: QueryParamsResponse is the response type for the Query/Params RPC method.
   provenance.ibchooks.v1.MsgEmitIBCAckResponse:
     type: object
     properties:
@@ -77702,14 +78343,6 @@ definitions:
     description: >-
       MsgUpdateParamsResponse is a response message for the UpdateParams
       endpoint.
-  provenance.ibchooks.v1.Params:
-    type: object
-    properties:
-      allowed_async_ack_contracts:
-        type: array
-        items:
-          type: string
-    title: Params defines the allowed async ack contracts
   provenance.ibcratelimit.v1.Params:
     type: object
     properties:
@@ -88692,16 +89325,26 @@ definitions:
         description: tx_bytes is the transaction to simulate.
       default_base_denom:
         type: string
-        description: |-
-          default_base_denom is used to set the denom used for gas fees
-          if not set it will default to nhash.
+        description: >-
+          default_base_denom used to be the denom used for gas fees.
+
+          Deprecated: This field is now ignored. The fees will be in the
+          appropriate denomination(s) automatically.
       gas_adjustment:
         type: number
         format: float
-        title: >-
+        description: >-
           gas_adjustment is the adjustment factor to be multiplied against the
-          estimate returned by the tx simulation
-    description: CalculateTxFeesRequest is the request type for the Query RPC method.
+          estimate gas returned by the tx simulation.
+
+          This only affects the returned gas (since the fee is flat).
+    description: >-
+      CalculateTxFeesRequest is the request type for the Query RPC method.
+
+      Deprecated: This query is deprecated. It is replaced by the
+      CalculateTxFees query in the x/flatfees module.
+
+      This query endpoint will be removed in a future release.
   provenance.msgfees.v1.CalculateTxFeesResponse:
     type: object
     properties:
@@ -88719,7 +89362,9 @@ definitions:
 
             NOTE: The amount field is an Int which implements the custom method
             signatures required by gogoproto.
-        title: additional_fees are the amount of coins to be for addition msg fees
+        title: |-
+          additional_fees are the amount of coins to be for addition msg fees
+          Deprecated: This field will always be empty
       total_fees:
         type: array
         items:
@@ -88743,226 +89388,13 @@ definitions:
         type: string
         format: uint64
         title: estimated_gas is the amount of gas needed for the transaction
-    description: CalculateTxFeesResponse is the response type for the Query RPC method.
-  provenance.msgfees.v1.MsgFee:
-    type: object
-    properties:
-      msg_type_url:
-        type: string
-        description: >-
-          msg_type_url is the type-url of the message with the added fee, e.g.
-          "/cosmos.bank.v1beta1.MsgSend".
-      additional_fee:
-        description: >-
-          additional_fee is the extra fee that is required for the given message
-          type (can be in any denom).
-        type: object
-        properties:
-          denom:
-            type: string
-          amount:
-            type: string
-      recipient:
-        type: string
-        description: >-
-          recipient is an option address that will receive a portion of the
-          additional fee.
-
-          There can only be a recipient if the recipient_basis_points is not
-          zero.
-      recipient_basis_points:
-        type: integer
-        format: int64
-        description: >-
-          recipient_basis_points is an optional portion of the additional fee to
-          be sent to the recipient.
-
-          Must be between 0 and 10,000 (inclusive).
-
-
-          If there is a recipient, this must not be zero. If there is not a
-          recipient, this must be zero.
-
-
-          The recipient will receive additional_fee * recipient_basis_points /
-          10,000.
-
-          The fee collector will receive the rest, i.e. additional_fee * (10,000
-          - recipient_basis_points) / 10,000.
     description: >-
-      MsgFee is the core of what gets stored on the blockchain to define a
-      msg-based fee.
-  provenance.msgfees.v1.Params:
-    type: object
-    properties:
-      floor_gas_price:
-        description: >-
-          floor_gas_price is the constant used to calculate fees when gas fees
-          shares denom with msg fee.
+      CalculateTxFeesResponse is the response type for the Query RPC method.
 
+      Deprecated: This query is deprecated. It is replaced by the
+      CalculateTxFees query in the x/flatfees module.
 
-          Conversions:
-            - x nhash/usd-mil = 1,000,000/x usd/hash
-            - y usd/hash = 1,000,000/y nhash/usd-mil
-
-          Examples:
-            - 40,000,000 nhash/usd-mil = 1,000,000/40,000,000 usd/hash = $0.025/hash,
-            - $0.040/hash = 1,000,000/0.040 nhash/usd-mil = 25,000,000 nhash/usd-mil
-        type: object
-        properties:
-          denom:
-            type: string
-          amount:
-            type: string
-      nhash_per_usd_mil:
-        type: string
-        format: uint64
-        description: >-
-          nhash_per_usd_mil is the total nhash per usd mil for converting usd to
-          nhash.
-      conversion_fee_denom:
-        type: string
-        description: conversion_fee_denom is the denom usd is converted to.
-    description: Params defines the set of params for the msgfees module.
-  provenance.msgfees.v1.QueryAllMsgFeesResponse:
-    type: object
-    properties:
-      msg_fees:
-        type: array
-        items:
-          type: object
-          properties:
-            msg_type_url:
-              type: string
-              description: >-
-                msg_type_url is the type-url of the message with the added fee,
-                e.g. "/cosmos.bank.v1beta1.MsgSend".
-            additional_fee:
-              description: >-
-                additional_fee is the extra fee that is required for the given
-                message type (can be in any denom).
-              type: object
-              properties:
-                denom:
-                  type: string
-                amount:
-                  type: string
-            recipient:
-              type: string
-              description: >-
-                recipient is an option address that will receive a portion of
-                the additional fee.
-
-                There can only be a recipient if the recipient_basis_points is
-                not zero.
-            recipient_basis_points:
-              type: integer
-              format: int64
-              description: >-
-                recipient_basis_points is an optional portion of the additional
-                fee to be sent to the recipient.
-
-                Must be between 0 and 10,000 (inclusive).
-
-
-                If there is a recipient, this must not be zero. If there is not
-                a recipient, this must be zero.
-
-
-                The recipient will receive additional_fee *
-                recipient_basis_points / 10,000.
-
-                The fee collector will receive the rest, i.e. additional_fee *
-                (10,000 - recipient_basis_points) / 10,000.
-          description: >-
-            MsgFee is the core of what gets stored on the blockchain to define a
-            msg-based fee.
-      pagination:
-        description: pagination defines an optional pagination for the request.
-        type: object
-        properties:
-          next_key:
-            type: string
-            format: byte
-            description: |-
-              next_key is the key to be passed to PageRequest.key to
-              query the next page most efficiently. It will be empty if
-              there are no more results.
-          total:
-            type: string
-            format: uint64
-            title: >-
-              total is total number of results available if
-              PageRequest.count_total
-
-              was set, its value is undefined otherwise
-    title: response for querying all msg's with fees associated with them
-  provenance.msgfees.v1.QueryParamsResponse:
-    type: object
-    properties:
-      params:
-        description: params defines the parameters of the module.
-        type: object
-        properties:
-          floor_gas_price:
-            description: >-
-              floor_gas_price is the constant used to calculate fees when gas
-              fees shares denom with msg fee.
-
-
-              Conversions:
-                - x nhash/usd-mil = 1,000,000/x usd/hash
-                - y usd/hash = 1,000,000/y nhash/usd-mil
-
-              Examples:
-                - 40,000,000 nhash/usd-mil = 1,000,000/40,000,000 usd/hash = $0.025/hash,
-                - $0.040/hash = 1,000,000/0.040 nhash/usd-mil = 25,000,000 nhash/usd-mil
-            type: object
-            properties:
-              denom:
-                type: string
-              amount:
-                type: string
-          nhash_per_usd_mil:
-            type: string
-            format: uint64
-            description: >-
-              nhash_per_usd_mil is the total nhash per usd mil for converting
-              usd to nhash.
-          conversion_fee_denom:
-            type: string
-            description: conversion_fee_denom is the denom usd is converted to.
-    description: QueryParamsResponse is the response type for the Query/Params RPC method.
-  provenance.msgfees.v1.MsgAddMsgFeeProposalResponse:
-    type: object
-    title: >-
-      MsgAddMsgFeeProposalResponse defines the Msg/AddMsgFeeProposal response
-      type
-  provenance.msgfees.v1.MsgAssessCustomMsgFeeResponse:
-    type: object
-    description: >-
-      MsgAssessCustomMsgFeeResponse defines the Msg/AssessCustomMsgFeee response
-      type.
-  provenance.msgfees.v1.MsgRemoveMsgFeeProposalResponse:
-    type: object
-    title: >-
-      MsgRemoveMsgFeeProposalResponse defines the Msg/RemoveMsgFeeProposal
-      response type
-  provenance.msgfees.v1.MsgUpdateConversionFeeDenomProposalResponse:
-    type: object
-    title: >-
-      MsgUpdateConversionFeeDenomProposalResponse defines the
-      Msg/UpdateConversionFeeDenomProposal response type
-  provenance.msgfees.v1.MsgUpdateMsgFeeProposalResponse:
-    type: object
-    title: >-
-      MsgUpdateMsgFeeProposalResponse defines the Msg/RemoveMsgFeeProposal
-      response type
-  provenance.msgfees.v1.MsgUpdateNhashPerUsdMilProposalResponse:
-    type: object
-    title: >-
-      MsgUpdateNhashPerUsdMilProposalResponse defines the
-      Msg/UpdateNhashPerUsdMilProposal response type
+      This query endpoint will be removed in a future release.
   provenance.name.v1.Params:
     type: object
     properties:
@@ -90362,19 +90794,6 @@ definitions:
   provenance.trigger.v1.MsgDestroyTriggerResponse:
     type: object
     title: MsgDestroyTriggerResponse is the response type for creating a trigger RPC
-  provenance.ibchooks.v1.QueryParamsResponse:
-    type: object
-    properties:
-      params:
-        description: params defines the parameters of the module.
-        type: object
-        properties:
-          allowed_async_ack_contracts:
-            type: array
-            items:
-              type: string
-        title: Params defines the allowed async ack contracts
-    description: QueryParamsResponse is the response type for the Query/Params RPC method.
   cosmos.auth.v1beta1.AddressBytesToStringResponse:
     type: object
     properties:
