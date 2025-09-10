@@ -14547,6 +14547,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -14561,6 +14567,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                           optional:
                             type: boolean
                             title: whether this party's signature is optional
@@ -14655,6 +14667,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -14669,6 +14687,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                           optional:
                             type: boolean
                             title: whether this party's signature is optional
@@ -14909,6 +14933,12 @@ paths:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -14923,6 +14953,12 @@ paths:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                         title: >-
                           PartyType are the different roles parties on a
                           contract may use
@@ -14992,6 +15028,12 @@ paths:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -15006,6 +15048,12 @@ paths:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                         title: >-
                           PartyType are the different roles parties on a
                           contract may use
@@ -15116,6 +15164,12 @@ paths:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -15130,6 +15184,12 @@ paths:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                         title: >-
                           PartyType are the different roles parties on a
                           contract may use
@@ -15266,6 +15326,12 @@ paths:
                             - PARTY_TYPE_PROVENANCE
                             - PARTY_TYPE_CONTROLLER
                             - PARTY_TYPE_VALIDATOR
+                            - PARTY_TYPE_GENERIC_1
+                            - PARTY_TYPE_GENERIC_2
+                            - PARTY_TYPE_GENERIC_3
+                            - PARTY_TYPE_GENERIC_4
+                            - PARTY_TYPE_GENERIC_5
+                            - PARTY_TYPE_GENERIC_6
                           default: PARTY_TYPE_UNSPECIFIED
                           description: >-
                             - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is
@@ -15280,6 +15346,12 @@ paths:
                              - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                              - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                              - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                             - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                           title: >-
                             PartyType are the different roles parties on a
                             contract may use
@@ -15429,6 +15501,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -15443,6 +15521,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             title: >-
                               PartyType are the different roles parties on a
                               contract may use
@@ -15725,6 +15809,12 @@ paths:
                             - PARTY_TYPE_PROVENANCE
                             - PARTY_TYPE_CONTROLLER
                             - PARTY_TYPE_VALIDATOR
+                            - PARTY_TYPE_GENERIC_1
+                            - PARTY_TYPE_GENERIC_2
+                            - PARTY_TYPE_GENERIC_3
+                            - PARTY_TYPE_GENERIC_4
+                            - PARTY_TYPE_GENERIC_5
+                            - PARTY_TYPE_GENERIC_6
                           default: PARTY_TYPE_UNSPECIFIED
                           description: >-
                             - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is
@@ -15739,6 +15829,12 @@ paths:
                              - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                              - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                              - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                             - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                           title: >-
                             PartyType are the different roles parties on a
                             contract may use
@@ -16036,6 +16132,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -16050,6 +16152,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             title: >-
                               PartyType are the different roles parties on a
                               contract may use
@@ -16291,6 +16399,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -16305,6 +16419,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             title: >-
                               PartyType are the different roles parties on a
                               contract may use
@@ -17635,6 +17755,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -17649,6 +17775,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -17807,6 +17939,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -17821,6 +17959,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -18496,6 +18640,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -18510,6 +18660,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -18668,6 +18824,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -18682,6 +18844,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -19363,6 +19531,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -19377,6 +19551,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -19535,6 +19715,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -19549,6 +19735,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -20709,6 +20901,12 @@ paths:
                             - PARTY_TYPE_PROVENANCE
                             - PARTY_TYPE_CONTROLLER
                             - PARTY_TYPE_VALIDATOR
+                            - PARTY_TYPE_GENERIC_1
+                            - PARTY_TYPE_GENERIC_2
+                            - PARTY_TYPE_GENERIC_3
+                            - PARTY_TYPE_GENERIC_4
+                            - PARTY_TYPE_GENERIC_5
+                            - PARTY_TYPE_GENERIC_6
                           default: PARTY_TYPE_UNSPECIFIED
                           description: >-
                             - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is
@@ -20723,6 +20921,12 @@ paths:
                              - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                              - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                              - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                             - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                           title: >-
                             PartyType are the different roles parties on a
                             contract may use
@@ -21004,6 +21208,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -21018,6 +21228,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             title: >-
                               PartyType are the different roles parties on a
                               contract may use
@@ -21387,6 +21603,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -21401,6 +21623,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -21559,6 +21787,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -21573,6 +21807,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -22239,6 +22479,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -22253,6 +22499,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -22411,6 +22663,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -22425,6 +22683,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -23125,6 +23389,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -23139,6 +23409,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -23297,6 +23573,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -23311,6 +23593,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -24000,6 +24288,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -24014,6 +24308,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -24172,6 +24472,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -24186,6 +24492,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -24886,6 +25198,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -24900,6 +25218,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -25058,6 +25382,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -25072,6 +25402,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -25761,6 +26097,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -25775,6 +26117,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -25933,6 +26281,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -25947,6 +26301,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -26632,6 +26992,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -26646,6 +27012,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -26804,6 +27176,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -26818,6 +27196,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -27518,6 +27902,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -27532,6 +27922,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -27690,6 +28086,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -27704,6 +28106,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -28345,6 +28753,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -28359,6 +28773,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -28743,6 +29163,12 @@ paths:
                             - PARTY_TYPE_PROVENANCE
                             - PARTY_TYPE_CONTROLLER
                             - PARTY_TYPE_VALIDATOR
+                            - PARTY_TYPE_GENERIC_1
+                            - PARTY_TYPE_GENERIC_2
+                            - PARTY_TYPE_GENERIC_3
+                            - PARTY_TYPE_GENERIC_4
+                            - PARTY_TYPE_GENERIC_5
+                            - PARTY_TYPE_GENERIC_6
                           default: PARTY_TYPE_UNSPECIFIED
                           description: >-
                             - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is
@@ -28757,6 +29183,12 @@ paths:
                              - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                              - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                              - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                             - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                             - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                           title: >-
                             PartyType are the different roles parties on a
                             contract may use
@@ -28866,6 +29298,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -28880,6 +29318,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             title: >-
                               PartyType are the different roles parties on a
                               contract may use
@@ -29036,6 +29480,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -29050,6 +29500,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             title: >-
                               PartyType are the different roles parties on a
                               contract may use
@@ -29297,6 +29753,12 @@ paths:
                               - PARTY_TYPE_PROVENANCE
                               - PARTY_TYPE_CONTROLLER
                               - PARTY_TYPE_VALIDATOR
+                              - PARTY_TYPE_GENERIC_1
+                              - PARTY_TYPE_GENERIC_2
+                              - PARTY_TYPE_GENERIC_3
+                              - PARTY_TYPE_GENERIC_4
+                              - PARTY_TYPE_GENERIC_5
+                              - PARTY_TYPE_GENERIC_6
                             default: PARTY_TYPE_UNSPECIFIED
                             description: >-
                               - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -29311,6 +29773,12 @@ paths:
                                - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                               - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                               - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             title: >-
                               PartyType are the different roles parties on a
                               contract may use
@@ -29655,6 +30123,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -29669,6 +30143,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -29827,6 +30307,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -29841,6 +30327,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -30522,6 +31014,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -30536,6 +31034,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -30694,6 +31198,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -30708,6 +31218,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -31397,6 +31913,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -31411,6 +31933,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -31569,6 +32097,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -31583,6 +32117,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -32268,6 +32808,12 @@ paths:
                                 - PARTY_TYPE_PROVENANCE
                                 - PARTY_TYPE_CONTROLLER
                                 - PARTY_TYPE_VALIDATOR
+                                - PARTY_TYPE_GENERIC_1
+                                - PARTY_TYPE_GENERIC_2
+                                - PARTY_TYPE_GENERIC_3
+                                - PARTY_TYPE_GENERIC_4
+                                - PARTY_TYPE_GENERIC_5
+                                - PARTY_TYPE_GENERIC_6
                               default: PARTY_TYPE_UNSPECIFIED
                               description: >-
                                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED
@@ -32282,6 +32828,12 @@ paths:
                                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                             optional:
                               type: boolean
                               title: whether this party's signature is optional
@@ -32440,6 +32992,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -32454,6 +33012,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -33086,6 +33650,12 @@ paths:
                                   - PARTY_TYPE_PROVENANCE
                                   - PARTY_TYPE_CONTROLLER
                                   - PARTY_TYPE_VALIDATOR
+                                  - PARTY_TYPE_GENERIC_1
+                                  - PARTY_TYPE_GENERIC_2
+                                  - PARTY_TYPE_GENERIC_3
+                                  - PARTY_TYPE_GENERIC_4
+                                  - PARTY_TYPE_GENERIC_5
+                                  - PARTY_TYPE_GENERIC_6
                                 default: PARTY_TYPE_UNSPECIFIED
                                 description: >-
                                   - PARTY_TYPE_UNSPECIFIED:
@@ -33100,6 +33670,12 @@ paths:
                                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                               optional:
                                 type: boolean
                                 title: whether this party's signature is optional
@@ -79653,6 +80229,12 @@ definitions:
             - PARTY_TYPE_PROVENANCE
             - PARTY_TYPE_CONTROLLER
             - PARTY_TYPE_VALIDATOR
+            - PARTY_TYPE_GENERIC_1
+            - PARTY_TYPE_GENERIC_2
+            - PARTY_TYPE_GENERIC_3
+            - PARTY_TYPE_GENERIC_4
+            - PARTY_TYPE_GENERIC_5
+            - PARTY_TYPE_GENERIC_6
           default: PARTY_TYPE_UNSPECIFIED
           description: >-
             - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -79667,6 +80249,12 @@ definitions:
              - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
              - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
              - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+             - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
           title: PartyType are the different roles parties on a contract may use
         title: >-
           a list of party roles that must be fullfilled when signing a
@@ -79774,6 +80362,12 @@ definitions:
                     - PARTY_TYPE_PROVENANCE
                     - PARTY_TYPE_CONTROLLER
                     - PARTY_TYPE_VALIDATOR
+                    - PARTY_TYPE_GENERIC_1
+                    - PARTY_TYPE_GENERIC_2
+                    - PARTY_TYPE_GENERIC_3
+                    - PARTY_TYPE_GENERIC_4
+                    - PARTY_TYPE_GENERIC_5
+                    - PARTY_TYPE_GENERIC_6
                   default: PARTY_TYPE_UNSPECIFIED
                   description: >-
                     - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -79788,6 +80382,12 @@ definitions:
                      - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                      - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                      - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                     - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                   title: >-
                     PartyType are the different roles parties on a contract may
                     use
@@ -79928,6 +80528,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -79942,6 +80548,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     title: >-
                       PartyType are the different roles parties on a contract
                       may use
@@ -80113,6 +80725,12 @@ definitions:
                 - PARTY_TYPE_PROVENANCE
                 - PARTY_TYPE_CONTROLLER
                 - PARTY_TYPE_VALIDATOR
+                - PARTY_TYPE_GENERIC_1
+                - PARTY_TYPE_GENERIC_2
+                - PARTY_TYPE_GENERIC_3
+                - PARTY_TYPE_GENERIC_4
+                - PARTY_TYPE_GENERIC_5
+                - PARTY_TYPE_GENERIC_6
               default: PARTY_TYPE_UNSPECIFIED
               description: >-
                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -80127,6 +80745,12 @@ definitions:
                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
               title: PartyType are the different roles parties on a contract may use
             title: >-
               a list of party roles that must be fullfilled when signing a
@@ -80307,6 +80931,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -80321,6 +80951,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     title: >-
                       PartyType are the different roles parties on a contract
                       may use
@@ -80555,6 +81191,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -80569,6 +81211,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                   optional:
                     type: boolean
                     title: whether this party's signature is optional
@@ -80661,6 +81309,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -80675,6 +81329,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                   optional:
                     type: boolean
                     title: whether this party's signature is optional
@@ -80904,6 +81564,12 @@ definitions:
                   - PARTY_TYPE_PROVENANCE
                   - PARTY_TYPE_CONTROLLER
                   - PARTY_TYPE_VALIDATOR
+                  - PARTY_TYPE_GENERIC_1
+                  - PARTY_TYPE_GENERIC_2
+                  - PARTY_TYPE_GENERIC_3
+                  - PARTY_TYPE_GENERIC_4
+                  - PARTY_TYPE_GENERIC_5
+                  - PARTY_TYPE_GENERIC_6
                 default: PARTY_TYPE_UNSPECIFIED
                 description: >-
                   - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -80918,6 +81584,12 @@ definitions:
                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                 title: >-
                   PartyType are the different roles parties on a contract may
                   use
@@ -80987,6 +81659,12 @@ definitions:
                   - PARTY_TYPE_PROVENANCE
                   - PARTY_TYPE_CONTROLLER
                   - PARTY_TYPE_VALIDATOR
+                  - PARTY_TYPE_GENERIC_1
+                  - PARTY_TYPE_GENERIC_2
+                  - PARTY_TYPE_GENERIC_3
+                  - PARTY_TYPE_GENERIC_4
+                  - PARTY_TYPE_GENERIC_5
+                  - PARTY_TYPE_GENERIC_6
                 default: PARTY_TYPE_UNSPECIFIED
                 description: >-
                   - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -81001,6 +81679,12 @@ definitions:
                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                 title: >-
                   PartyType are the different roles parties on a contract may
                   use
@@ -81104,6 +81788,12 @@ definitions:
                   - PARTY_TYPE_PROVENANCE
                   - PARTY_TYPE_CONTROLLER
                   - PARTY_TYPE_VALIDATOR
+                  - PARTY_TYPE_GENERIC_1
+                  - PARTY_TYPE_GENERIC_2
+                  - PARTY_TYPE_GENERIC_3
+                  - PARTY_TYPE_GENERIC_4
+                  - PARTY_TYPE_GENERIC_5
+                  - PARTY_TYPE_GENERIC_6
                 default: PARTY_TYPE_UNSPECIFIED
                 description: >-
                   - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -81118,6 +81808,12 @@ definitions:
                    - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                    - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                    - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                   - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                   - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                 title: >-
                   PartyType are the different roles parties on a contract may
                   use
@@ -81885,6 +82581,12 @@ definitions:
           - PARTY_TYPE_PROVENANCE
           - PARTY_TYPE_CONTROLLER
           - PARTY_TYPE_VALIDATOR
+          - PARTY_TYPE_GENERIC_1
+          - PARTY_TYPE_GENERIC_2
+          - PARTY_TYPE_GENERIC_3
+          - PARTY_TYPE_GENERIC_4
+          - PARTY_TYPE_GENERIC_5
+          - PARTY_TYPE_GENERIC_6
         default: PARTY_TYPE_UNSPECIFIED
         description: |-
           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error condition
@@ -81898,6 +82600,12 @@ definitions:
            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
       optional:
         type: boolean
         title: whether this party's signature is optional
@@ -81916,6 +82624,12 @@ definitions:
       - PARTY_TYPE_PROVENANCE
       - PARTY_TYPE_CONTROLLER
       - PARTY_TYPE_VALIDATOR
+      - PARTY_TYPE_GENERIC_1
+      - PARTY_TYPE_GENERIC_2
+      - PARTY_TYPE_GENERIC_3
+      - PARTY_TYPE_GENERIC_4
+      - PARTY_TYPE_GENERIC_5
+      - PARTY_TYPE_GENERIC_6
     default: PARTY_TYPE_UNSPECIFIED
     description: |-
       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error condition
@@ -81929,6 +82643,12 @@ definitions:
        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
     title: PartyType are the different roles parties on a contract may use
   provenance.metadata.v1.Process:
     type: object
@@ -82392,6 +83112,12 @@ definitions:
             - PARTY_TYPE_PROVENANCE
             - PARTY_TYPE_CONTROLLER
             - PARTY_TYPE_VALIDATOR
+            - PARTY_TYPE_GENERIC_1
+            - PARTY_TYPE_GENERIC_2
+            - PARTY_TYPE_GENERIC_3
+            - PARTY_TYPE_GENERIC_4
+            - PARTY_TYPE_GENERIC_5
+            - PARTY_TYPE_GENERIC_6
           default: PARTY_TYPE_UNSPECIFIED
           description: >-
             - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -82406,6 +83132,12 @@ definitions:
              - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
              - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
              - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+             - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
           title: PartyType are the different roles parties on a contract may use
         title: Type of party responsible for this record
     title: >-
@@ -82538,6 +83270,12 @@ definitions:
                     - PARTY_TYPE_PROVENANCE
                     - PARTY_TYPE_CONTROLLER
                     - PARTY_TYPE_VALIDATOR
+                    - PARTY_TYPE_GENERIC_1
+                    - PARTY_TYPE_GENERIC_2
+                    - PARTY_TYPE_GENERIC_3
+                    - PARTY_TYPE_GENERIC_4
+                    - PARTY_TYPE_GENERIC_5
+                    - PARTY_TYPE_GENERIC_6
                   default: PARTY_TYPE_UNSPECIFIED
                   description: >-
                     - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -82552,6 +83290,12 @@ definitions:
                      - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                      - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                      - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                     - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                   title: >-
                     PartyType are the different roles parties on a contract may
                     use
@@ -82750,6 +83494,12 @@ definitions:
                 - PARTY_TYPE_PROVENANCE
                 - PARTY_TYPE_CONTROLLER
                 - PARTY_TYPE_VALIDATOR
+                - PARTY_TYPE_GENERIC_1
+                - PARTY_TYPE_GENERIC_2
+                - PARTY_TYPE_GENERIC_3
+                - PARTY_TYPE_GENERIC_4
+                - PARTY_TYPE_GENERIC_5
+                - PARTY_TYPE_GENERIC_6
               default: PARTY_TYPE_UNSPECIFIED
               description: >-
                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -82764,6 +83514,12 @@ definitions:
                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
               title: PartyType are the different roles parties on a contract may use
             title: Type of party responsible for this record
         title: >-
@@ -82999,6 +83755,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -83013,6 +83775,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     title: >-
                       PartyType are the different roles parties on a contract
                       may use
@@ -83309,6 +84077,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -83323,6 +84097,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     title: >-
                       PartyType are the different roles parties on a contract
                       may use
@@ -84205,6 +84985,12 @@ definitions:
                         - PARTY_TYPE_PROVENANCE
                         - PARTY_TYPE_CONTROLLER
                         - PARTY_TYPE_VALIDATOR
+                        - PARTY_TYPE_GENERIC_1
+                        - PARTY_TYPE_GENERIC_2
+                        - PARTY_TYPE_GENERIC_3
+                        - PARTY_TYPE_GENERIC_4
+                        - PARTY_TYPE_GENERIC_5
+                        - PARTY_TYPE_GENERIC_6
                       default: PARTY_TYPE_UNSPECIFIED
                       description: >-
                         - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -84219,6 +85005,12 @@ definitions:
                          - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                          - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                          - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                         - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     optional:
                       type: boolean
                       title: whether this party's signature is optional
@@ -84370,6 +85162,12 @@ definitions:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -84384,6 +85182,12 @@ definitions:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                       optional:
                         type: boolean
                         title: whether this party's signature is optional
@@ -84901,6 +85705,12 @@ definitions:
                 - PARTY_TYPE_PROVENANCE
                 - PARTY_TYPE_CONTROLLER
                 - PARTY_TYPE_VALIDATOR
+                - PARTY_TYPE_GENERIC_1
+                - PARTY_TYPE_GENERIC_2
+                - PARTY_TYPE_GENERIC_3
+                - PARTY_TYPE_GENERIC_4
+                - PARTY_TYPE_GENERIC_5
+                - PARTY_TYPE_GENERIC_6
               default: PARTY_TYPE_UNSPECIFIED
               description: >-
                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -84915,6 +85725,12 @@ definitions:
                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
             optional:
               type: boolean
               title: whether this party's signature is optional
@@ -85078,6 +85894,12 @@ definitions:
                         - PARTY_TYPE_PROVENANCE
                         - PARTY_TYPE_CONTROLLER
                         - PARTY_TYPE_VALIDATOR
+                        - PARTY_TYPE_GENERIC_1
+                        - PARTY_TYPE_GENERIC_2
+                        - PARTY_TYPE_GENERIC_3
+                        - PARTY_TYPE_GENERIC_4
+                        - PARTY_TYPE_GENERIC_5
+                        - PARTY_TYPE_GENERIC_6
                       default: PARTY_TYPE_UNSPECIFIED
                       description: >-
                         - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -85092,6 +85914,12 @@ definitions:
                          - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                          - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                          - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                         - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     optional:
                       type: boolean
                       title: whether this party's signature is optional
@@ -85243,6 +86071,12 @@ definitions:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -85257,6 +86091,12 @@ definitions:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                       optional:
                         type: boolean
                         title: whether this party's signature is optional
@@ -85783,6 +86623,12 @@ definitions:
             - PARTY_TYPE_PROVENANCE
             - PARTY_TYPE_CONTROLLER
             - PARTY_TYPE_VALIDATOR
+            - PARTY_TYPE_GENERIC_1
+            - PARTY_TYPE_GENERIC_2
+            - PARTY_TYPE_GENERIC_3
+            - PARTY_TYPE_GENERIC_4
+            - PARTY_TYPE_GENERIC_5
+            - PARTY_TYPE_GENERIC_6
           default: PARTY_TYPE_UNSPECIFIED
           description: >-
             - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -85797,6 +86643,12 @@ definitions:
              - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
              - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
              - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+             - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+             - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
           title: PartyType are the different roles parties on a contract may use
         title: >-
           A list of parties that must be present on a scope (and their
@@ -85901,6 +86753,12 @@ definitions:
                     - PARTY_TYPE_PROVENANCE
                     - PARTY_TYPE_CONTROLLER
                     - PARTY_TYPE_VALIDATOR
+                    - PARTY_TYPE_GENERIC_1
+                    - PARTY_TYPE_GENERIC_2
+                    - PARTY_TYPE_GENERIC_3
+                    - PARTY_TYPE_GENERIC_4
+                    - PARTY_TYPE_GENERIC_5
+                    - PARTY_TYPE_GENERIC_6
                   default: PARTY_TYPE_UNSPECIFIED
                   description: >-
                     - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -85915,6 +86773,12 @@ definitions:
                      - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                      - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                      - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                     - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                   title: >-
                     PartyType are the different roles parties on a contract may
                     use
@@ -86019,6 +86883,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -86033,6 +86903,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     title: >-
                       PartyType are the different roles parties on a contract
                       may use
@@ -86181,6 +87057,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -86195,6 +87077,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     title: >-
                       PartyType are the different roles parties on a contract
                       may use
@@ -86364,6 +87252,12 @@ definitions:
                 - PARTY_TYPE_PROVENANCE
                 - PARTY_TYPE_CONTROLLER
                 - PARTY_TYPE_VALIDATOR
+                - PARTY_TYPE_GENERIC_1
+                - PARTY_TYPE_GENERIC_2
+                - PARTY_TYPE_GENERIC_3
+                - PARTY_TYPE_GENERIC_4
+                - PARTY_TYPE_GENERIC_5
+                - PARTY_TYPE_GENERIC_6
               default: PARTY_TYPE_UNSPECIFIED
               description: >-
                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -86378,6 +87272,12 @@ definitions:
                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
               title: PartyType are the different roles parties on a contract may use
             title: >-
               A list of parties that must be present on a scope (and their
@@ -86547,6 +87447,12 @@ definitions:
                       - PARTY_TYPE_PROVENANCE
                       - PARTY_TYPE_CONTROLLER
                       - PARTY_TYPE_VALIDATOR
+                      - PARTY_TYPE_GENERIC_1
+                      - PARTY_TYPE_GENERIC_2
+                      - PARTY_TYPE_GENERIC_3
+                      - PARTY_TYPE_GENERIC_4
+                      - PARTY_TYPE_GENERIC_5
+                      - PARTY_TYPE_GENERIC_6
                     default: PARTY_TYPE_UNSPECIFIED
                     description: >-
                       - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -86561,6 +87467,12 @@ definitions:
                        - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                        - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                        - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                       - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                       - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     title: >-
                       PartyType are the different roles parties on a contract
                       may use
@@ -86756,6 +87668,12 @@ definitions:
                     - PARTY_TYPE_PROVENANCE
                     - PARTY_TYPE_CONTROLLER
                     - PARTY_TYPE_VALIDATOR
+                    - PARTY_TYPE_GENERIC_1
+                    - PARTY_TYPE_GENERIC_2
+                    - PARTY_TYPE_GENERIC_3
+                    - PARTY_TYPE_GENERIC_4
+                    - PARTY_TYPE_GENERIC_5
+                    - PARTY_TYPE_GENERIC_6
                   default: PARTY_TYPE_UNSPECIFIED
                   description: >-
                     - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -86770,6 +87688,12 @@ definitions:
                      - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                      - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                      - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                     - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                 optional:
                   type: boolean
                   title: whether this party's signature is optional
@@ -86987,6 +87911,12 @@ definitions:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -87001,6 +87931,12 @@ definitions:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                       optional:
                         type: boolean
                         title: whether this party's signature is optional
@@ -87244,6 +88180,12 @@ definitions:
                 - PARTY_TYPE_PROVENANCE
                 - PARTY_TYPE_CONTROLLER
                 - PARTY_TYPE_VALIDATOR
+                - PARTY_TYPE_GENERIC_1
+                - PARTY_TYPE_GENERIC_2
+                - PARTY_TYPE_GENERIC_3
+                - PARTY_TYPE_GENERIC_4
+                - PARTY_TYPE_GENERIC_5
+                - PARTY_TYPE_GENERIC_6
               default: PARTY_TYPE_UNSPECIFIED
               description: >-
                 - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -87258,6 +88200,12 @@ definitions:
                  - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                  - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                  - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                 - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                 - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
             optional:
               type: boolean
               title: whether this party's signature is optional
@@ -87404,6 +88352,12 @@ definitions:
                     - PARTY_TYPE_PROVENANCE
                     - PARTY_TYPE_CONTROLLER
                     - PARTY_TYPE_VALIDATOR
+                    - PARTY_TYPE_GENERIC_1
+                    - PARTY_TYPE_GENERIC_2
+                    - PARTY_TYPE_GENERIC_3
+                    - PARTY_TYPE_GENERIC_4
+                    - PARTY_TYPE_GENERIC_5
+                    - PARTY_TYPE_GENERIC_6
                   default: PARTY_TYPE_UNSPECIFIED
                   description: >-
                     - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an error
@@ -87418,6 +88372,12 @@ definitions:
                      - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                      - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                      - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                     - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                     - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                 optional:
                   type: boolean
                   title: whether this party's signature is optional
@@ -87677,6 +88637,12 @@ definitions:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -87691,6 +88657,12 @@ definitions:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                       optional:
                         type: boolean
                         title: whether this party's signature is optional
@@ -88038,6 +89010,12 @@ definitions:
                         - PARTY_TYPE_PROVENANCE
                         - PARTY_TYPE_CONTROLLER
                         - PARTY_TYPE_VALIDATOR
+                        - PARTY_TYPE_GENERIC_1
+                        - PARTY_TYPE_GENERIC_2
+                        - PARTY_TYPE_GENERIC_3
+                        - PARTY_TYPE_GENERIC_4
+                        - PARTY_TYPE_GENERIC_5
+                        - PARTY_TYPE_GENERIC_6
                       default: PARTY_TYPE_UNSPECIFIED
                       description: >-
                         - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -88052,6 +89030,12 @@ definitions:
                          - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                          - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                          - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                         - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                         - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                     optional:
                       type: boolean
                       title: whether this party's signature is optional
@@ -88203,6 +89187,12 @@ definitions:
                           - PARTY_TYPE_PROVENANCE
                           - PARTY_TYPE_CONTROLLER
                           - PARTY_TYPE_VALIDATOR
+                          - PARTY_TYPE_GENERIC_1
+                          - PARTY_TYPE_GENERIC_2
+                          - PARTY_TYPE_GENERIC_3
+                          - PARTY_TYPE_GENERIC_4
+                          - PARTY_TYPE_GENERIC_5
+                          - PARTY_TYPE_GENERIC_6
                         default: PARTY_TYPE_UNSPECIFIED
                         description: >-
                           - PARTY_TYPE_UNSPECIFIED: PARTY_TYPE_UNSPECIFIED is an
@@ -88217,6 +89207,12 @@ definitions:
                            - PARTY_TYPE_PROVENANCE: PARTY_TYPE_PROVENANCE is used to indicate this party represents the blockchain or a smart contract action
                            - PARTY_TYPE_CONTROLLER: PARTY_TYPE_CONTROLLER is an entity which controls a specific asset on chain (ie enote)
                            - PARTY_TYPE_VALIDATOR: PARTY_TYPE_VALIDATOR is an entity which validates given assets on chain
+                           - PARTY_TYPE_GENERIC_1: PARTY_TYPE_GENERIC_1 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_2: PARTY_TYPE_GENERIC_2 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_3: PARTY_TYPE_GENERIC_3 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_4: PARTY_TYPE_GENERIC_4 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_5: PARTY_TYPE_GENERIC_5 are placeholder types for the user-defined role.
+                           - PARTY_TYPE_GENERIC_6: PARTY_TYPE_GENERIC_6 are placeholder types for the user-defined role.
                       optional:
                         type: boolean
                         title: whether this party's signature is optional
